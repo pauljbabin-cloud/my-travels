@@ -62,7 +62,7 @@ export default function MapPage() {
 				<nav className="navbar">
 					<div className="navbar-header">
 						<button onClick={() => onMenuClick("goHome")} className="nav-btn brand-btn">
-							Paul Babin&apos;s and family - Travels, photos and memories
+							Paul Babin and family - Travels, photos and memories
 						</button>
 						<button
 							className="hamburger-btn"
@@ -103,7 +103,7 @@ export default function MapPage() {
 						</li>
 						<li>
 							<button onClick={() => onMenuClick("Places")} className="nav-btn">
-								Places I have been
+								Places I or family have been
 							</button>
 						</li>
 						<li className={`dropdown family-dropdown ${openDropdown === "family" ? "active" : ""}`}>
