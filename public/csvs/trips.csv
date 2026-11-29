@@ -3,10 +3,12 @@ year,lat,lng,title,description,image,type
 1987,44.8034986582753,-62.6972152766177,Tangier - Gas stop<br />199 km from Bedford,Tangier NS - Gas stop,blank,faGasPump
 1987,45.9751236797716,-61.1187608774702,Whycocomagh - Gas stop<br />279 km outgoing from Tangier<br />Whycocomagh - Gas stop<br />224 km On the way back from Dingwall,Whycocomagh NS - Gas stop,blank,faGasPump
 1987,47.558616872523,-52.7133550971068,St. John's  - Gas stop and sightseeing<br />246 km from Whycocomagh NS<br />but does not include the ferry journey from North Sydney to Argentia of 518 km ,St. John's NL - Gas stop,blank,faGasPump
-1987,48.6738829087249,-54.0338464881179, Glovertown NL - Gas stop<br />301 km from St. John's,Glovertown NL - Gas stop,blank,faGasPump
+1987,48.6738829087249,-54.0338464881179,Glovertown NL - Gas stop<br />301 km from St. John's,Glovertown NL - Gas stop,blank,faGasPump
 1987,49.9275034512572,-56.212224882025,Baie Verte NL - Gas stop<br />294 km from Glovertown,Baie Verte NL - Gas stop,blank,faGasPump
 1987,49.2340285473795,-57.4632910418626,Cormack - Gas stop<br />325 km from Baie Verte,Cormack NL - Gas stop,blank,faGasPump
 1987,49.7810691920157,-57.8413110246409,Western Brook - absolutely stunning boat ride ,Western Brook NL,westernbrook,faCamera
+1987,46.7392200553657,-64.9772943720942,Saint-Louis-de-Kent,Saint-Louis-de-Kent NB,stl2,faCamera
+1987,46.7165677677685,-65.0106103109893,Uncle Jean-Baptiste's farm in Pont-du-Milieu,Pont-du-Milieu NB,stl3,faCamera
 1989,43.7004641593055,-79.7182975826425,Brampton - starting and ending point,Brampton - starting and ending point,blank,faS
 1989,43.1933481255342,-79.5783465116702,Grimsby - stayed the night with cousin Connie - 16th,Grimsby - 16th,grimsby,faBed
 1989,43.1859447630041,-79.4766304083881,Beamsville - Gas stop<br />102 km from Brampton,Gas stop - 17th,blank,faGasPump
@@ -38,7 +40,7 @@ year,lat,lng,title,description,image,type
 2002,52.9563306800316,0.8461251823592,Wells-next-the-Sea - stayed at Ilex House B & B,Wells-next-the-Sea - stayed at Ilex House B & B,blank,faBed
 2002,52.9340861660064,1.28906956933518,Cromer - showing Denise around the area,Cromer - showing Denise around the area,cromer,faCamera
 2002,52.9511051190827,0.801966756878872,Holkham Hall - showing Denise a beautiful place near Wells,Holkham Hall - showing Denise a beautiful place near Wells,holkhamd,faCamera
-2002,53.7593195466808,-0.365870996813681,Hull - stayed with Michael,Hull - stayed with Michael,hull,faBed
+2002,53.7597012524483,-0.368966232504272,Hull - stayed with Michael,Hull - stayed with Michael,hull,faBed
 2002,53.9622535348947,-1.08050919857973,York - sightseeing,York - sightseeing,york,faCamera
 2008,46.2232297,-64.5321685,Shediac - starting and ending point,Shediac - starting and ending point,blank,faS
 2008,46.2974190550116,-67.5274867562801,Hartland N.B. - June 9,Hartland N.B. - June 9,hartland,faCamera

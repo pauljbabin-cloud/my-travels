@@ -215,7 +215,7 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
         setTargetTrip({
             TripMap: gMap,
             tripId: "places",
-            TripHTML: "<h4 class='first-element'>Select from the areas below and the map will jump to that location. Click on any icon to see some details, if none just means I visited the place.</h4>",
+            TripHTML: "<h4 class='first-element'>Select from the areas below and the map will jump to that location. Click on any icon to see some details, if none just means I or someone in the family visited the place.</h4>",
             TripRoute: "",
             TripDetails: "places",
             initialCenter: center,

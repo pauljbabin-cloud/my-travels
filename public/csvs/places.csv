@@ -49,7 +49,7 @@ Cape Tormentine nb,Cape Tormentine - before the Confederation Bridge was built I
 Capri,We took a boat for the day to Capri,blank,it
 Caraquet NB,Caraquet,blank,Ca-nb
 Carlisle UK,Carlisle - hitchhiking to Scotland but only went as far as Dumfries,blank,gb
-Castle Howard,Castle Howard  I went with Michael and family,blank,gb
+Castle Howard,Castle Howard  I went with Michael and family,castlehoward,faCamera
 Cavendish pe,Cavendish ,blank,Ca-pe
 Chamonix-Mont-Blanc,Chamonix-Mont-Blanc - I took the train up to the glacier Mer de Glace,blank,ch
 Channel-Port aux Basques NL,Channel-Port aux Basques,blank,Ca-nl
@@ -58,6 +58,7 @@ Chester UK,Chester,blank,gb
 chipman nb,Chipman - when I was working for J.D. Irving I went to the sawmill there to work on their computers,blank,Ca-nb
 Christs Hospital,Christs Hospital - went to school here,ch,faCamera
 Clapham uk,Clapham ,blank,gb
+St Margaret Of Antioch's Church Cley,Cley next the Sea - Michael and Sjoukje got married here on 21 st June 1977 - I also visited Cley many times before that,cley,faCamera
 Colchester uk,Colchester ,blank,gb
 Conord NH,Concord - gas stop on a trip to Ontario in 1990,blank,us
 Corfu Greece,Corfu - vacationed here twice - flew here and back England once in 1973 then a few years later flew here and took the ferry to Brindisi Italy and made my way back to Englnd by train and hitchiking,blank,gr
@@ -118,7 +119,7 @@ HMP Dartmoor,Dartmoor Prison - when I was about 17 I went on a 'pony trek' and w
 Holkham Hall,Holkham Hall - visited many times before and after moving to Canada,holkham,faCamera
 Holt UK,Holt - Lived here 1963 to 1967,blank,faHouseUser
 Hopewell Rocks Provincial Park,Hopewell Rocks Provincial Park,blank,Ca-nb
-Hull UK,Hull - stayed with Michael,blank,gb
+206 Victoria Ave Hull UK,Hull - stayed with Michael,hull1,faCamera
 Hunstanton uk,Hunstanton ,blank,gb
 Hunt House uk,North York Moors National Park ,blank,gb
 Ipswich uk,Ipswich ,blank,gb
@@ -147,7 +148,7 @@ Miramichi nb,Miramichi ,blank,Ca-nb
 Moncton NB,Moncton,blank,Ca-nb
 Montmoency Falls QC,Montmoency Falls,montmoencyfalls,faCamera
 Montreal qc,Montreal ,blank,Ca-qc
-Mount Vesuvius,Mount Vesuvius - Mum and I made it to the top. Nigel made it 3/4 of the way up,blank,it
+Mount Vesuvius,Mount Vesuvius - Mum and I made it to the top. Nigel made it 3/4 of the way up,vesuvius,faCamera
 Naples,Naples,blank,it
 Newmarket uk,Newmarket ,blank,gb
 Niagara Falls ON,Niagara Falls,niagara,faCamera
@@ -167,7 +168,7 @@ Pisa,Pisa,blank,it
 Plymouth,Plymouth,blank,gb
 Pohenegamook qc,Pohenegamook ,blank,Ca-qc
 Point Pelee,Point Pelee,blank,Ca-on
-Pompei,Pompei,blank,it
+Pompei,Pompei,pompeii,faCamera
 Port Hastings Nova Scotia,Port Hastings,blank,Ca-ns
 Port Perry ON,Port Perry/Scugog Landing RV campground,blank,Ca-on
 Portland Me,Portland - gas stop on a trip to Ontario in 1990,blank,us
@@ -255,3 +256,4 @@ Worthing uk,Worthing ,blank,gb
 Wymondham uk,Wymondham ,blank,gb
 York UK,York - sightseeing,york,faCamera
 Zurich,Zurich,blank,ch
+Terrazza dell'Infinito,Terrazza dell'Infinito,ravello,faCamera

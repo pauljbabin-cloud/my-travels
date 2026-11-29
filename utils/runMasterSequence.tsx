@@ -280,7 +280,9 @@ async function computeAndDrawRoute(routeData: any, state: TripStateInstance, cur
             routingPreference: routeData.routingPreference || 'TRAFFIC_AWARE',
             routeModifiers: routeData.routeModifiers || {
                 avoidFerries: false,
-                avoidTolls: false
+				computeAlternativeRoutes: true,
+				avoidHighways: true,
+                avoidTolls: true
             },
             fields: ['path', 'legs'],
         };
