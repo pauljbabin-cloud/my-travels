@@ -79,19 +79,10 @@ export default function MapPage() {
 								Places I have lived
 							</button>
 						</li>
-						<li>
-							<button onClick={() => onMenuClick("CtoUKandBack")} className="nav-btn">
-								Voyage to UK and back
-							</button>
-						</li>
 						<li className={`dropdown ${openDropdown === "trips" ? "active" : ""}`}>
-							<button 
-								className="dropdown-btn" 
-								onClick={() => toggleDropdown("trips")}
-							>
-								Trips
-							</button>
+							<button className="dropdown-btn" onClick={() => toggleDropdown("trips")}>Trips</button>
 							<div className="dropdown-content">
+								<button onClick={() => onMenuClick("CtoUKandBack")} className="dropdown-item">Voyage to UK and back</button>
 								<button onClick={() => onMenuClick("Newfoundland")} className="dropdown-item">1987 Trip around Newfoundland with Mum and Nigel</button>
 								<button onClick={() => onMenuClick("Ontario")} className="dropdown-item">1989 Trip around Ontario with Mum</button>
 								<button onClick={() => onMenuClick("StoOn1")} className="dropdown-item">1990 Trip to Ontario</button>
@@ -102,24 +93,13 @@ export default function MapPage() {
 							</div>
 						</li>
 						<li>
-							<button onClick={() => onMenuClick("Places")} className="nav-btn">
-								Places I or family have been
-							</button>
+							<button onClick={() => onMenuClick("Places")} className="nav-btn">Places I or family have been</button>
 						</li>
 						<li className={`dropdown family-dropdown ${openDropdown === "family" ? "active" : ""}`}>
-							<button 
-								className="dropdown-btn" 
-								onClick={() => toggleDropdown("family")}
-							>
-								Family memories
-							</button>
+							<button className="dropdown-btn" onClick={() => toggleDropdown("family")}>Family memories</button>
 							<div className="dropdown-content">
 								<div className={`sub-dropdown ${openSubDropdown === "denise" ? "active" : ""}`}>
-									<button 
-										type="button"
-										className="dropdown-item sub-dropdown-btn"
-										onClick={() => toggleSubDropdown("denise")}
-									>
+									<button type="button" className="dropdown-item sub-dropdown-btn" onClick={() => toggleSubDropdown("denise")}>
 										<span>Denise</span>
 										<FontAwesomeIcon icon={openSubDropdown === "denise" ? faChevronDown : faChevronLeft} />
 									</button>
@@ -130,15 +110,9 @@ export default function MapPage() {
 										<button onClick={() => onMenuClick("2002wedding")} className="dropdown-item">2002 church wedding photos in Moncton</button>
 									</div>
 								</div>
-								<button onClick={() => onMenuClick("margaret")} className="dropdown-item">
-									Margaret
-								</button>
+								<button onClick={() => onMenuClick("margaret")} className="dropdown-item">Margaret</button>
 								<div className={`sub-dropdown ${openSubDropdown === "edmond" ? "active" : ""}`}>
-									<button 
-										type="button"
-										className="dropdown-item sub-dropdown-btn"
-										onClick={() => toggleSubDropdown("edmond")}
-									>
+									<button type="button" className="dropdown-item sub-dropdown-btn" onClick={() => toggleSubDropdown("edmond")}>
 										<span>Edmond</span>
 										<FontAwesomeIcon icon={openSubDropdown === "edmond" ? faChevronDown : faChevronLeft} />
 									</button>
