@@ -226,8 +226,8 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
 	
     case "unitmap": {
 		await BiloxiRoute(gMap);
-        const center = { lat: 51.03444502593595, lng: 2.378465795086202 };
-        const zoom = 7;
+        const center = { lat: 51.2173813747346, lng: 4.417550779024204 };
+        const zoom = 6;
         gMap.panTo(center);
         gMap.setZoom(zoom);
         setTargetTrip({
