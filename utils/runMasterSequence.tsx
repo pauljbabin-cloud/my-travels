@@ -406,7 +406,7 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
     const container = document.createElement("div");
     container.className = "property";
     const cleanVariable = details.type.trim();
-	console.log(cleanVariable);
+	
     const iconMap: Record < string,
     any >  = {
         faGasPump,
