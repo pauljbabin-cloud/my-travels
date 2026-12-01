@@ -23,12 +23,12 @@ export interface SidebarItemData {
 
 interface RunMasterSequenceParams {
     TripMap: any;
-    tripId ?  : string;
-    tripYear ?  : string;
+    tripId?: string;
+    tripYear?: string;
     TripRoute: string;
     TripDetails: string;
-    initialCenter ?  : google.maps.LatLngLiteral;
-    initialZoom ?  : number;
+    initialCenter?: google.maps.LatLngLiteral;
+    initialZoom?: number;
 }
 
 interface TripDetails {
@@ -41,7 +41,7 @@ interface TripDetails {
 
 let activeMarker: google.maps.marker.AdvancedMarkerElement | null = null;
 
-function splitCsvLine(line: string): string[]{
+function splitCsvLine(line: string): string[] {
     const result: string[] = [];
     let current = '';
     let inQuotes = false;
@@ -64,10 +64,12 @@ function splitCsvLine(line: string): string[]{
 export async function runMasterSequence(
     params: RunMasterSequenceParams,
     state: TripStateInstance,
-    setSidebarItems: React.Dispatch < React.SetStateAction < SidebarItemData[] >> ,
-    setHomesItems: React.Dispatch < React.SetStateAction < any[] >> ,
-    setPlacesItems: React.Dispatch < React.SetStateAction < any[] >> ,
-    signal: AbortSignal): Promise < void > {
+    setSidebarItems: React.Dispatch<React.SetStateAction<SidebarItemData[]>>,
+    setHomesItems: React.Dispatch<React.SetStateAction<any[]>>,
+    setPlacesItems: React.Dispatch<React.SetStateAction<any[]>>,
+    setLoadingMessage: React.Dispatch<React.SetStateAction<string | null>>,
+    signal: AbortSignal
+): Promise<void> {
     const currentMap = params.TripMap;
     if (!currentMap)
         return;
@@ -78,74 +80,85 @@ export async function runMasterSequence(
     if (signal.aborted)
         return;
 
-    const libs = await initGoogleLibraries();
-    if (signal.aborted || !libs)
-        return;
+    const initialMsg =
+        params.TripDetails === 'homes'
+            ? "Loading homes..."
+            : params.TripDetails === 'places'
+            ? "Loading places..."
+            : "Loading trip data...";
 
-    if (params.TripDetails === 'homes') {
-        setSidebarItems([]);
-        await ShowHomes(params, state, setHomesItems, signal);
-        return;
-    }
+    setLoadingMessage(initialMsg);
 
-    if (params.TripDetails === 'places') {
-        setSidebarItems([]);
-        setHomesItems([]);
-        await Places(params, state, setPlacesItems, signal);
-        return;
-    }
+    try {
+        const libs = await initGoogleLibraries();
+        if (signal.aborted || !libs)
+            return;
 
-    // --- Route Execution from Prisma `Routes` Table (with `routes.csv` Fallback) ---
-    let drawnFromDb = false;
+        if (params.TripDetails === 'homes') {
+            setSidebarItems([]);
+            await ShowHomes(params, state, setHomesItems, signal, setLoadingMessage);
+            return;
+        }
 
-    if (params.tripYear) {
-        try {
-            const routeRes = await fetch(`/api/routes/${params.tripYear}`, {
-                signal
-            });
-            if (routeRes.ok) {
-                const { routes } = await routeRes.json();
-                if (Array.isArray(routes) && routes.length > 0) {
-                    for (const routeSegment of routes) {
-                        if (signal.aborted)
-                            return;
-                        await computeAndDrawRoute(routeSegment, state, currentMap, signal);
+        if (params.TripDetails === 'places') {
+            setSidebarItems([]);
+            setHomesItems([]);
+            await Places(params, state, setPlacesItems, signal, setLoadingMessage);
+            return;
+        }
+
+        // --- Route Execution from Prisma `Routes` Table (with `routes.csv` Fallback) ---
+        let drawnFromDb = false;
+
+        if (params.tripYear) {
+            try {
+                const routeRes = await fetch(`/api/routes/${params.tripYear}`, {
+                    signal
+                });
+                if (routeRes.ok) {
+                    const { routes } = await routeRes.json();
+                    if (Array.isArray(routes) && routes.length > 0) {
+                        for (const routeSegment of routes) {
+                            if (signal.aborted)
+                                return;
+                            await computeAndDrawRoute(routeSegment, state, currentMap, signal);
+                        }
+                        drawnFromDb = true;
                     }
-                    drawnFromDb = true;
                 }
+            } catch (error) {
+                console.warn("API routes fetch failed, trying routes.csv fallback:", error);
             }
-        } catch (error) {
-            console.warn("API routes fetch failed, trying routes.csv fallback:", error);
         }
-    }
 
-    // Fallback to consolidated `/csvs/routes.csv` filtered by `tripYear`
-    if (!drawnFromDb && params.TripRoute && params.tripYear) {
-        const routeSegments = await loadRoutesFromMasterCSV(params.TripRoute, params.tripYear, signal);
-        for (const segment of routeSegments) {
-            if (signal.aborted)
-                return;
-            await computeAndDrawRoute(segment, state, currentMap, signal);
+        // Fallback to consolidated `/csvs/routes.csv` filtered by `tripYear`
+        if (!drawnFromDb && params.TripRoute && params.tripYear) {
+            const routeSegments = await loadRoutesFromMasterCSV(params.TripRoute, params.tripYear, signal);
+            for (const segment of routeSegments) {
+                if (signal.aborted)
+                    return;
+                await computeAndDrawRoute(segment, state, currentMap, signal);
+            }
         }
-    }
 
-    if (signal.aborted)
-        return;
+        if (signal.aborted)
+            return;
 
-    // --- Trip Stops / Sidebar Markers from Prisma `Trips` Table (with `trips.csv` Fallback) ---
-    if (params.TripDetails && params.TripDetails !== 'none' && params.tripYear) {
-        let structuralData: SidebarItemData[] = await fetchSidebarTripsAndBuildMarkers(
+        // --- Trip Stops / Sidebar Markers from Prisma `Trips` Table (with `trips.csv` Fallback) ---
+        if (params.TripDetails && params.TripDetails !== 'none' && params.tripYear) {
+            let structuralData: SidebarItemData[] = await fetchSidebarTripsAndBuildMarkers(
                 currentMap,
                 params.tripYear,
                 state,
                 libs,
                 signal,
                 params.initialCenter,
-                params.initialZoom);
+                params.initialZoom
+            );
 
-        // Fallback to consolidated `/csvs/trips.csv` filtered by `tripYear`
-        if (structuralData.length === 0) {
-            structuralData = await parseSidebarCSVAndBuildMarkers(
+            // Fallback to consolidated `/csvs/trips.csv` filtered by `tripYear`
+            if (structuralData.length === 0) {
+                structuralData = await parseSidebarCSVAndBuildMarkers(
                     currentMap,
                     params.TripDetails,
                     params.tripYear,
@@ -153,26 +166,33 @@ export async function runMasterSequence(
                     libs,
                     signal,
                     params.initialCenter,
-                    params.initialZoom);
+                    params.initialZoom
+                );
+            }
+
+            if (!signal.aborted) {
+                setSidebarItems(structuralData);
+            }
+        } else {
+            setSidebarItems([]);
         }
 
         if (!signal.aborted) {
-            setSidebarItems(structuralData);
+            setHomesItems([]);
+            setPlacesItems([]);
         }
-    } else {
-        setSidebarItems([]);
-    }
-
-    if (!signal.aborted) {
-        setHomesItems([]);
-        setPlacesItems([]);
+    } finally {
+        if (!signal.aborted) {
+            setLoadingMessage(null);
+        }
     }
 }
 
 async function loadRoutesFromMasterCSV(
     csvPath: string,
     tripYear: string,
-    signal: AbortSignal): Promise < any[] > {
+    signal: AbortSignal
+): Promise<any[]> {
     const segments: any[] = [];
 
     try {
@@ -251,7 +271,7 @@ async function loadRoutesFromMasterCSV(
 }
 
 async function computeAndDrawRoute(routeData: any, state: TripStateInstance, currentMap: any, signal: AbortSignal) {
-    const { Route } = await google.maps.importLibrary('routes')as any;
+    const { Route } = await google.maps.importLibrary('routes') as any;
     if (signal.aborted)
         return;
 
@@ -270,18 +290,18 @@ async function computeAndDrawRoute(routeData: any, state: TripStateInstance, cur
                 }
             },
             intermediates: (routeData.intermediates || []).map((waypoint: any) => ({
-                    location: {
-                        lat: waypoint.location.lat,
-                        lng: waypoint.location.lng
-                    },
-                    via: true
-                })),
+                location: {
+                    lat: waypoint.location.lat,
+                    lng: waypoint.location.lng
+                },
+                via: true
+            })),
             travelMode: routeData.travelMode || 'DRIVING',
             routingPreference: routeData.routingPreference || 'TRAFFIC_AWARE',
             routeModifiers: routeData.routeModifiers || {
                 avoidFerries: false,
-				computeAlternativeRoutes: true,
-				avoidHighways: true,
+                computeAlternativeRoutes: true,
+                avoidHighways: true,
                 avoidTolls: true
             },
             fields: ['path', 'legs'],
@@ -314,8 +334,9 @@ async function parseSidebarCSVAndBuildMarkers(
     state: TripStateInstance,
     activeLibs: GoogleLibs,
     signal: AbortSignal,
-    initialCenter ?  : google.maps.LatLngLiteral,
-    initialZoom ?  : number): Promise < SidebarItemData[] > {
+    initialCenter?: google.maps.LatLngLiteral,
+    initialZoom?: number
+): Promise<SidebarItemData[]> {
     const parsedItems: SidebarItemData[] = [];
     const bounds = new google.maps.LatLngBounds();
 
@@ -402,21 +423,21 @@ async function parseSidebarCSVAndBuildMarkers(
     }
     return parsedItems;
 }
+
 function buildMarkerUI(details: TripDetails): HTMLDivElement {
     const container = document.createElement("div");
     container.className = "property";
     const cleanVariable = details.type.trim();
-	
-    const iconMap: Record < string,
-    any >  = {
+
+    const iconMap: Record<string, any> = {
         faGasPump,
         faCamera,
         faBed,
         faCampground,
-		faHouseUser,
+        faHouseUser,
         faFontAwesome,
-		faS,
-		faTruckMedical
+        faS,
+        faTruckMedical
     };
     const selectedIcon = iconMap[cleanVariable] || faBed;
     let adjustedIcon = faIcon(selectedIcon, {
@@ -437,6 +458,7 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
     }
     return container;
 }
+
 export function toggleHighlight(clickedMarker: google.maps.marker.AdvancedMarkerElement) {
     const content = clickedMarker.content as HTMLElement;
     if (!content)
@@ -457,6 +479,7 @@ export function toggleHighlight(clickedMarker: google.maps.marker.AdvancedMarker
         activeMarker = clickedMarker;
     }
 }
+
 export function removeResetViewControl(currentMap: google.maps.Map) {
     const controls = currentMap.controls[google.maps.ControlPosition.TOP_RIGHT];
     for (let i = controls.getLength() - 1; i >= 0; i--) {
@@ -465,10 +488,12 @@ export function removeResetViewControl(currentMap: google.maps.Map) {
         }
     }
 }
+
 export function attachResetViewControl(
     currentMap: google.maps.Map,
     center: google.maps.LatLngLiteral,
-    zoom: number) {
+    zoom: number
+) {
     removeResetViewControl(currentMap);
     const controlButton = document.createElement("button");
     controlButton.id = "map-reset-view-btn";
@@ -498,18 +523,20 @@ export function attachResetViewControl(
     });
     currentMap.controls[google.maps.ControlPosition.TOP_RIGHT].push(controlButton);
 }
+
 async function fetchSidebarTripsAndBuildMarkers(
     currentMap: any,
     tripYear: string,
     state: TripStateInstance,
     activeLibs: GoogleLibs,
     signal: AbortSignal,
-    initialCenter ?  : google.maps.LatLngLiteral,
-    initialZoom ?  : number): Promise < SidebarItemData[] > {
+    initialCenter?: google.maps.LatLngLiteral,
+    initialZoom?: number
+): Promise<SidebarItemData[]> {
     const parsedItems: SidebarItemData[] = [];
     const bounds = new google.maps.LatLngBounds();
     try {
-        const response = await fetch(`/api/trips/${tripYear}`, {signal});
+        const response = await fetch(`/api/trips/${tripYear}`, { signal });
         if (signal.aborted || !response.ok)
             return [];
         const { stops } = await response.json();

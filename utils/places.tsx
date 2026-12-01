@@ -13,166 +13,175 @@ export async function Places(
     },
     state: TripStateInstance,
     setPlacesItems: React.Dispatch<React.SetStateAction<any[]>>,
-    signal: AbortSignal
+    signal: AbortSignal,
+    setLoadingMessage?: React.Dispatch<React.SetStateAction<string | null>>
 ): Promise<void> {
     const myMap = params.TripMap;
     if (typeof window === "undefined" || !myMap)
         return;
 
-    const { Geocoder } = await google.maps.importLibrary("geocoding");
-    const geocoder = new Geocoder();
+    setLoadingMessage?.("Loading places...");
 
-    myMap.panTo({
-        lat: 45.177953753536876,
-        lng: -52.42747407873573
-    });
-    myMap.setZoom(3);
-
-    let loadedPlaces: any[] = [];
-
-    // 1. Try fetching from API first
     try {
-        const apiResponse = await fetch('/api/places', {
-            signal
+        const { Geocoder } = await google.maps.importLibrary("geocoding");
+        const geocoder = new Geocoder();
+
+        myMap.panTo({
+            lat: 45.177953753536876,
+            lng: -52.42747407873573
         });
-        if (apiResponse.ok) {
-            loadedPlaces = await apiResponse.json();
-        }
-    } catch (error) {
-        if (signal.aborted)
-            return;
-        console.warn("API /api/places failed, falling back to CSV:", error);
-    }
+        myMap.setZoom(3);
 
-    if (signal.aborted)
-        return;
+        let loadedPlaces: any[] = [];
 
-    // 2. Fallback to /csvs/places.csv if API failed or returned empty
-    if (!loadedPlaces || loadedPlaces.length === 0) {
+        // 1. Try fetching from API first
         try {
-            const baseUrl = window.location.origin;
-            const csvResponse = await fetch(`${baseUrl}/csvs/places.csv`, {
+            const apiResponse = await fetch('/api/places', {
                 signal
             });
-
-            if (!csvResponse.ok) {
-                console.error(`Failed to fetch CSV fallback. Status: ${csvResponse.status}`);
-                return;
+            if (apiResponse.ok) {
+                loadedPlaces = await apiResponse.json();
             }
-
-            const csvText = await csvResponse.text();
-            const rows = csvText.split(/\r?\n/).slice(1).filter(row => row.trim() !== "");
-
-            loadedPlaces = rows.map((row, i) => {
-                const cols = row.split(",");
-                if (cols.length < 4)
-                    return null;
-
-                return {
-                    id: (i + 1).toString(),
-                    address: cols[0],
-                    title: cols[1],
-                    image: cols[2],
-                    type: cols[3],
-                    // Optional: supports lat/lng if added as columns 5 & 6 later
-                    lat: cols[4] ? parseFloat(cols[4]) : undefined,
-                    lng: cols[5] ? parseFloat(cols[5]) : undefined,
-                    index: i + 1,
-                };
-            }).filter(Boolean);
         } catch (error) {
-            if (!signal.aborted) {
-                console.error("Error loading or parsing CSV fallback:", error);
-            }
-            return;
+            if (signal.aborted)
+                return;
+            console.warn("API /api/places failed, falling back to CSV:", error);
         }
-    }
 
-    if (signal.aborted)
-        return;
-
-    // 3. Build markers using the shared TripStateInstance
-    try {
-        const { AdvancedMarkerElement } = await importLibrary("marker") as google.maps.MarkerLibrary;
         if (signal.aborted)
             return;
 
-        const BATCH_SIZE = 8;
+        // 2. Fallback to /csvs/places.csv if API failed or returned empty
+        if (!loadedPlaces || loadedPlaces.length === 0) {
+            try {
+                const baseUrl = window.location.origin;
+                const csvResponse = await fetch(`${baseUrl}/csvs/places.csv`, {
+                    signal
+                });
 
-        for (let i = 0; i < loadedPlaces.length; i += BATCH_SIZE) {
+                if (!csvResponse.ok) {
+                    console.error(`Failed to fetch CSV fallback. Status: ${csvResponse.status}`);
+                    return;
+                }
+
+                const csvText = await csvResponse.text();
+                const rows = csvText.split(/\r?\n/).slice(1).filter(row => row.trim() !== "");
+
+                loadedPlaces = rows.map((row, i) => {
+                    const cols = row.split(",");
+                    if (cols.length < 4)
+                        return null;
+
+                    return {
+                        id: (i + 1).toString(),
+                        address: cols[0],
+                        title: cols[1],
+                        image: cols[2],
+                        type: cols[3],
+                        // Optional: supports lat/lng if added as columns 5 & 6 later
+                        lat: cols[4] ? parseFloat(cols[4]) : undefined,
+                        lng: cols[5] ? parseFloat(cols[5]) : undefined,
+                        index: i + 1,
+                    };
+                }).filter(Boolean);
+            } catch (error) {
+                if (!signal.aborted) {
+                    console.error("Error loading or parsing CSV fallback:", error);
+                }
+                return;
+            }
+        }
+
+        if (signal.aborted)
+            return;
+
+        // 3. Build markers using the shared TripStateInstance
+        try {
+            const { AdvancedMarkerElement } = await importLibrary("marker") as google.maps.MarkerLibrary;
+            if (signal.aborted)
+                return;
+
+            const BATCH_SIZE = 8;
+
+            for (let i = 0; i < loadedPlaces.length; i += BATCH_SIZE) {
+                if (signal.aborted) {
+                    state.markers.forEach(m => m.map = null);
+                    return;
+                }
+
+                const batch = loadedPlaces.slice(i, i + BATCH_SIZE);
+                let madeNetworkCall = false;
+
+                await Promise.all(
+                    batch.map(async (place, batchIndex) => {
+                        const overallIndex = i + batchIndex;
+                        let position: google.maps.LatLngLiteral | null = null;
+
+                        // Use pre-saved coordinates if available
+                        if (place.lat != null && place.lng != null && !isNaN(Number(place.lat)) && !isNaN(Number(place.lng))) {
+                            position = {
+                                lat: Number(place.lat),
+                                lng: Number(place.lng)
+                            };
+                        } else {
+                            // Otherwise use localStorage cache or geocode
+                            const cacheKey = `geo_${place.address.trim().toLowerCase()}`;
+                            if (!localStorage.getItem(cacheKey)) {
+                                madeNetworkCall = true;
+                            }
+                            position = await getCoordinates(geocoder, place.address);
+                        }
+
+                        if (!position || signal.aborted)
+                            return;
+
+                        const id = (place.id || overallIndex + 1).toString();
+                        const markerContentElement = buildContent(place, overallIndex + 1);
+
+                        const marker = new AdvancedMarkerElement({
+                            position,
+                            title: place.title,
+                            content: markerContentElement,
+                            gmpClickable: true,
+                        });
+
+                        state.markerRegistry[id] = marker;
+
+                        markerContentElement.addEventListener("click", () => {
+                            myMap.setZoom(18);
+                            myMap.setCenter(position!);
+                            toggleHighlight(marker);
+                        });
+
+                        state.markers.push(marker);
+                    })
+                );
+
+                // Only pause if actual Google Geocoding API calls were made in this batch
+                if (madeNetworkCall && i + BATCH_SIZE < loadedPlaces.length) {
+                    await new Promise((resolve) => setTimeout(resolve, 200));
+                }
+            }
+
             if (signal.aborted) {
                 state.markers.forEach(m => m.map = null);
                 return;
             }
 
-            const batch = loadedPlaces.slice(i, i + BATCH_SIZE);
-            let madeNetworkCall = false;
+            const clustererInstance = new MarkerClusterer({
+                map: myMap
+            });
+            clustererInstance.addMarkers(state.markers);
+            state.markerCluster = clustererInstance;
 
-            await Promise.all(
-                batch.map(async (place, batchIndex) => {
-                    const overallIndex = i + batchIndex;
-                    let position: google.maps.LatLngLiteral | null = null;
-
-                    // Use pre-saved coordinates if available
-                    if (place.lat != null && place.lng != null && !isNaN(Number(place.lat)) && !isNaN(Number(place.lng))) {
-                        position = {
-                            lat: Number(place.lat),
-                            lng: Number(place.lng)
-                        };
-                    } else {
-                        // Otherwise use localStorage cache or geocode
-                        const cacheKey = `geo_${place.address.trim().toLowerCase()}`;
-                        if (!localStorage.getItem(cacheKey)) {
-                            madeNetworkCall = true;
-                        }
-                        position = await getCoordinates(geocoder, place.address);
-                    }
-
-                    if (!position || signal.aborted)
-                        return;
-
-                    const id = (place.id || overallIndex + 1).toString();
-                    const markerContentElement = buildContent(place, overallIndex + 1);
-
-                    const marker = new AdvancedMarkerElement({
-                        position,
-                        title: place.title,
-                        content: markerContentElement,
-                        gmpClickable: true,
-                    });
-
-                    state.markerRegistry[id] = marker;
-
-                    markerContentElement.addEventListener("click", () => {
-                        myMap.setZoom(18);
-                        myMap.setCenter(position!);
-                        toggleHighlight(marker);
-                    });
-
-                    state.markers.push(marker);
-                })
-            );
-
-            // Only pause if actual Google Geocoding API calls were made in this batch
-            if (madeNetworkCall && i + BATCH_SIZE < loadedPlaces.length) {
-                await new Promise((resolve) => setTimeout(resolve, 200));
-            }
+            setPlacesItems(loadedPlaces);
+        } catch (error) {
+            console.error("Error rendering place markers:", error);
         }
-
-        if (signal.aborted) {
-            state.markers.forEach(m => m.map = null);
-            return;
+    } finally {
+        if (!signal.aborted) {
+            setLoadingMessage?.(null);
         }
-
-        const clustererInstance = new MarkerClusterer({
-            map: myMap
-        });
-        clustererInstance.addMarkers(state.markers);
-        state.markerCluster = clustererInstance;
-
-        setPlacesItems(loadedPlaces);
-    } catch (error) {
-        console.error("Error rendering place markers:", error);
     }
 }
 
