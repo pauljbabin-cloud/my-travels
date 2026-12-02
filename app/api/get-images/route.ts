@@ -5,7 +5,8 @@ import path from 'path';
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const rawShowId = searchParams.get('showId') || '';
-    const showId = rawShowId.replace(/[^a-zA-Z0-9_\-]/g, '');
+  //  const showId = rawShowId.replace(/[^a-zA-Z0-9_\-]/g, '');
+	const showId = decodeURIComponent(rawShowId);
 
     if (!showId) {
         return NextResponse.json({ error: 'Missing or invalid showId parameter.' }, { status: 400 });

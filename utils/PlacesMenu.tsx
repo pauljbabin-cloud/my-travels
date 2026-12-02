@@ -6,10 +6,7 @@ interface PlacesMenuProps {
     map: google.maps.Map | null;
 }
 
-export function PlacesMenu({
-    map
-}
-    : PlacesMenuProps) {
+export function PlacesMenu({ map } : PlacesMenuProps) {
     const [currentAction, setCurrentAction] = useState < string > ("goHome");
     const [isCanadaOpen, setIsCanadaOpen] = useState < boolean > (false);
     const [isEnglandOpen, setIsEnglandOpen] = useState < boolean > (false);

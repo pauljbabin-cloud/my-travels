@@ -6,7 +6,8 @@ import { useSearchParams, useRouter } from 'next/navigation';
 const SlideshowComponent: React.FC = () => {
     const searchParams = useSearchParams();
     const router = useRouter();
-    const showId = searchParams.get('showId');
+    const rawShowId = searchParams.get('showId') || '';
+	const folderName = decodeURIComponent(rawShowId);
 
     const [images, setImages] = useState<string[]>([]);
     const [slideIndex, setSlideIndex] = useState<number>(0);
@@ -24,12 +25,12 @@ const SlideshowComponent: React.FC = () => {
     const initialPinchRef = useRef<{ distance: number; zoom: number } | null>(null);
 
     useEffect(() => {
-        if (!showId || showId === 'blank') {
+        if (!folderName || folderName === 'blank') {
             setLoading(false);
             return;
         }
 
-        fetch(`/api/get-images?showId=${encodeURIComponent(showId)}`)
+        fetch(`/api/get-images?showId=${encodeURIComponent(folderName)}`)
             .then((response) => response.json())
             .then((data) => {
                 if (data.error) {
@@ -45,7 +46,7 @@ const SlideshowComponent: React.FC = () => {
                 console.error("Error fetching images:", error);
                 setLoading(false);
             });
-    }, [showId]);
+    }, [folderName]);
 
     const resetZoom = () => {
         setZoom(1);

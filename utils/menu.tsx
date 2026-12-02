@@ -234,7 +234,7 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
             TripMap: gMap,
             tripId: "unitmap",
 			tripYear: "1944",
-            TripHTML: "<h4 class='first-element'>Select from the places below and the map will jump to that location.<br />Note that there were no motorways back in 1944, so all routes are approximate.<br />Red line indicates approximate route of the unit's voyage on the troopship Fort Biloix<br />Click on any exact location icon to see some details from the 18th Field Ambulance War Dairy.</h4>",
+            TripHTML: "<h4 class='first-element'>Select from the area below and the map will jump to that location.<br />Edmond served with the 18th Canadian Field Ambulance from 3rd December 1943 to June 1st 1945<br />Red line indicates approximate route of the unit's voyage on the troopship Fort Biloix<br />Click on any exact location icon to see some details from the 18th Field Ambulance War Dairy.</h4>",
             TripRoute: "/csvs/routes.csv",
             TripDetails: "/csvs/trips.csv",
             initialCenter: center,

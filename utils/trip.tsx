@@ -4,6 +4,7 @@ import { createTripState, resetMarkerClusterer, clearPolylines } from "./tripSta
 import { panToHomeMarker } from "@/utils/showhomes";
 import { runMasterSequence, toggleHighlight, SidebarItemData } from "@/utils/runMasterSequence";
 import { PlacesMenu } from "@/utils//PlacesMenu";
+import { UnitMenu } from "@/utils//UnitMenu";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSpinner } from '@fortawesome/free-solid-svg-icons';
 
@@ -77,6 +78,10 @@ export function Trip({ params }: { params: TripParams }) {
                 <PlacesMenu map={params.TripMap} />
             )}
 
+            {params.tripId === "unitmap" && (
+                <UnitMenu map={params.TripMap} />
+            )}
+
             {loadingMessage && (
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', gap: '8px' }}>
                     <FontAwesomeIcon icon={faSpinner} spin size="2x" />
@@ -101,7 +106,7 @@ export function Trip({ params }: { params: TripParams }) {
                 </div>
             )}
 
-            {sidebarItems.length > 0 && (
+            {sidebarItems.length > 0 && params.tripId !== "unitmap" && (
                 <div id="IDShowTrips">
                     <ul className="flexible-list">
                         {sidebarItems.map((item) => (

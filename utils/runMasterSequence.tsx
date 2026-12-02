@@ -428,6 +428,7 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
     const container = document.createElement("div");
     container.className = "property";
     const cleanVariable = details.type.trim();
+	let iconHtml = "";
 
     const iconMap: Record<string, any> = {
         faGasPump,
@@ -439,17 +440,28 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
         faS,
         faTruckMedical
     };
-    const selectedIcon = iconMap[cleanVariable] || faBed;
-    let adjustedIcon = faIcon(selectedIcon, {
-        styles: {
-            color: 'black',
-            'font-size': '2em'
-        },
-        attributes: {
-            'aria-hidden': 'true'
-        },
-    });
-    const iconHtml = adjustedIcon.html[0];
+    
+    if (iconMap[cleanVariable]) {
+        const adjustedIcon = faIcon(iconMap[cleanVariable], {
+            styles: {
+                color: 'black',
+                'font-size': '2em'
+            },
+            attributes: {
+                'aria-hidden': 'true'
+            },
+        });
+        iconHtml = adjustedIcon.html[0];
+    } else {
+        // Normalize the type/region code to uppercase (e.g., "ca-nb" -> "CA-NB", "us-me" -> "US-ME", "ca" -> "CA")
+        // Falls back to "UN" (United Nations) or "XX" if empty
+        const regionCode = (cleanVariable || "UN").toUpperCase();
+
+        // Load the SVG from jsDelivr (or change path to `/flags/${regionCode}.svg` if copied to public/flags/)
+        const flagUrl = `/flags/${regionCode}.svg`;
+
+        iconHtml = `<img src="${flagUrl}" alt="${regionCode} flag" width="24" height="16" style="border-radius: 2px; object-fit: cover; display: block;" onerror="this.onerror=null;this.src='https://jsdelivr.net';" />`;
+    }
     const detailsClass = 'details';
     if (details.image === 'blank') {
         container.innerHTML = `<div class="icon">${iconHtml}</div><div class="${detailsClass}"><div class="description">${details.title}</div></div>`;
