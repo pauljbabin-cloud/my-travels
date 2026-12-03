@@ -6,7 +6,7 @@ import { ArgentiaFerryRoute } from "./ferry";
 import { BiloxiRoute } from "./biloxi";
 import { ClearEverything } from "./cleareverything";
 import { TripParams } from "./types";
-import { attachResetViewControl, removeResetViewControl } from "./runMasterSequence";
+import { attachResetViewControl, removeResetViewControl } from "./tripState";
 
 export async function handleMenuAction(action: string, setTargetTrip: (params: TripParams | null) => void, sidebar: HTMLElement | null) {
     if (typeof window === "undefined" || !gMap)
@@ -198,7 +198,7 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
             TripMap: gMap,
             tripId: "capebreton-2001",
             tripYear: "2001",
-            TripHTML: "<h4 class='first-element'>Approximate route for 2001 vacation with Denise to Cape Breton.<br />Starting from Saint John on September 11th 2001 we stopped at a friend in Moncton and saw the second plane hit the Twin Towers.<br />Like everyone else we were horrified by what happened, but decided that even if war was to break out, we should still go on our vacation. Of course we listened to some news, but generally said that we needed to enjoy the trip and see what happens.<br />Total distance 1741 kms. We also stopped at the following places:</h4>",
+            TripHTML: "<h4 class='first-element'>Approximate route for 2001 vacation with Denise to Cape Breton.<br /><br />Starting from Saint John on September 11th 2001 we stopped at a friend in Moncton and saw the second plane hit the Twin Towers.<br />Like everyone else we were horrified by what happened, but decided that even if war was to break out, we should still go on our vacation. Of course we listened to some news, but generally said that we needed to enjoy the trip and see what happens.<br /><br />Total distance 1741 kms. We also stopped at the following places:</h4>",
             TripRoute: "/csvs/routes.csv",
             TripDetails: "/csvs/trips.csv",
             initialCenter: center,
@@ -234,7 +234,7 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
             TripMap: gMap,
             tripId: "unitmap",
 			tripYear: "1944",
-            TripHTML: "<h4 class='first-element'>Select from the area below and the map will jump to that location.<br />Edmond served with the 18th Canadian Field Ambulance from 3rd December 1943 to June 1st 1945<br />Red line indicates approximate route of the unit's voyage on the troopship Fort Biloix<br />Click on any exact location icon to see some details from the 18th Field Ambulance War Dairy.</h4>",
+            TripHTML: "<h4 class='first-element'>Edmond served with the 18th Canadian Field Ambulance from 3rd December 1943 to June 1st 1945<br /><br />Red line indicates approximate route of the unit's voyage on the troopship Fort Biloix<br /><br />The arrows show the order in which the unit moved.<br /><br />Click on any exact location icon to see some details from the 18th Field Ambulance War Dairy. Select from the area below and the map will jump to that location.</h4>",
             TripRoute: "/csvs/routes.csv",
             TripDetails: "/csvs/trips.csv",
             initialCenter: center,

@@ -1,10 +1,17 @@
-import { TripStateInstance, resetMarkerClusterer, clearPolylines } from "./tripState";
+import {
+    TripStateInstance,
+    resetMarkerClusterer,
+    clearPolylines,
+    attachResetViewControl,
+    removeResetViewControl
+} from "./tripState";
 import { initGoogleLibraries } from "@/utils/initGoogleLibraries";
 import { icon as faIcon } from '@fortawesome/fontawesome-svg-core';
 import { faHospitalUser, faHouseUser, faSchool, faCaravan, faGasPump, faCamera, faBed, faCampground, faFontAwesome, faS, faTruckMedical } from '@fortawesome/free-solid-svg-icons';
 import { MarkerClusterer } from "@googlemaps/markerclusterer";
 import { ShowHomes } from "./showhomes";
 import { Places } from "./places";
+import { UnitMap } from "./unitmap";
 
 interface GoogleLibs {
     AdvancedMarkerElement: any;
@@ -76,6 +83,8 @@ export async function runMasterSequence(
 
     clearPolylines(state);
     resetMarkerClusterer(state);
+    removeResetViewControl(currentMap);
+    activeMarker = null;
 
     if (signal.aborted)
         return;
@@ -85,7 +94,7 @@ export async function runMasterSequence(
             ? "Loading homes..."
             : params.TripDetails === 'places'
             ? "Loading places..."
-			: params.tripId	=== 'unitmap'
+            : params.tripId === 'unitmap'
             ? "Loading map data..."
             : "Loading trip data...";
 
@@ -95,6 +104,14 @@ export async function runMasterSequence(
         const libs = await initGoogleLibraries();
         if (signal.aborted || !libs)
             return;
+
+        if (params.tripId === 'unitmap') {
+            setSidebarItems([]);
+            setHomesItems([]);
+            setPlacesItems([]);
+            await UnitMap(params, state, signal, setLoadingMessage);
+            
+        }
 
         if (params.TripDetails === 'homes') {
             setSidebarItems([]);
@@ -415,10 +432,17 @@ async function parseSidebarCSVAndBuildMarkers(
         });
         clustererInstance.addMarkers(state.markers);
         state.markerCluster = clustererInstance;
+
+        const handleReset = () => {
+            if (activeMarker) {
+                toggleHighlight(activeMarker);
+            }
+        };
+
         if (initialCenter && initialZoom !== undefined) {
-            attachResetViewControl(currentMap, initialCenter, initialZoom);
+            attachResetViewControl(currentMap, initialCenter, initialZoom, handleReset);
         } else if (!bounds.isEmpty()) {
-            attachResetViewControl(currentMap, bounds.getCenter().toJSON(), 7);
+            attachResetViewControl(currentMap, bounds.getCenter().toJSON(), 7, handleReset);
         }
     } catch (error) {
         console.error('Error loading or parsing trips.csv:', error);
@@ -430,7 +454,7 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
     const container = document.createElement("div");
     container.className = "property";
     const cleanVariable = details.type.trim();
-	let iconHtml = "";
+    let iconHtml = "";
 
     const iconMap: Record<string, any> = {
         faGasPump,
@@ -455,11 +479,7 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
         });
         iconHtml = adjustedIcon.html[0];
     } else {
-        // Normalize the type/region code to uppercase (e.g., "ca-nb" -> "CA-NB", "us-me" -> "US-ME", "ca" -> "CA")
-        // Falls back to "UN" (United Nations) or "XX" if empty
         const regionCode = (cleanVariable || "UN").toUpperCase();
-
-        // Load the SVG from jsDelivr (or change path to `/flags/${regionCode}.svg` if copied to public/flags/)
         const flagUrl = `/flags/${regionCode}.svg`;
 
         iconHtml = `<img src="${flagUrl}" alt="${regionCode} flag" width="24" height="16" style="border-radius: 2px; object-fit: cover; display: block;" onerror="this.onerror=null;this.src='https://jsdelivr.net';" />`;
@@ -492,50 +512,6 @@ export function toggleHighlight(clickedMarker: google.maps.marker.AdvancedMarker
         clickedMarker.zIndex = 1;
         activeMarker = clickedMarker;
     }
-}
-
-export function removeResetViewControl(currentMap: google.maps.Map) {
-    const controls = currentMap.controls[google.maps.ControlPosition.TOP_RIGHT];
-    for (let i = controls.getLength() - 1; i >= 0; i--) {
-        if (controls.getAt(i)?.id === "map-reset-view-btn") {
-            controls.removeAt(i);
-        }
-    }
-}
-
-export function attachResetViewControl(
-    currentMap: google.maps.Map,
-    center: google.maps.LatLngLiteral,
-    zoom: number
-) {
-    removeResetViewControl(currentMap);
-    const controlButton = document.createElement("button");
-    controlButton.id = "map-reset-view-btn";
-    controlButton.textContent = "Reset Zoom";
-    controlButton.title = "Return to initial view";
-    controlButton.type = "button";
-    Object.assign(controlButton.style, {
-        backgroundColor: "#fff",
-        border: "2px solid #fff",
-        borderRadius: "3px",
-        boxShadow: "0 2px 6px rgba(0,0,0,.3)",
-        color: "rgb(25,25,25)",
-        cursor: "pointer",
-        fontFamily: "Roboto,Arial,sans-serif",
-        fontSize: "14px",
-        fontWeight: "500",
-        margin: "10px",
-        padding: "8px 12px",
-        textAlign: "center",
-    });
-    controlButton.addEventListener("click", () => {
-        currentMap.panTo(center);
-        currentMap.setZoom(zoom);
-        if (activeMarker) {
-            toggleHighlight(activeMarker);
-        }
-    });
-    currentMap.controls[google.maps.ControlPosition.TOP_RIGHT].push(controlButton);
 }
 
 async function fetchSidebarTripsAndBuildMarkers(
@@ -607,10 +583,17 @@ async function fetchSidebarTripsAndBuildMarkers(
         });
         clustererInstance.addMarkers(state.markers);
         state.markerCluster = clustererInstance;
+
+        const handleReset = () => {
+            if (activeMarker) {
+                toggleHighlight(activeMarker);
+            }
+        };
+
         if (initialCenter && initialZoom !== undefined) {
-            attachResetViewControl(currentMap, initialCenter, initialZoom);
+            attachResetViewControl(currentMap, initialCenter, initialZoom, handleReset);
         } else if (!bounds.isEmpty()) {
-            attachResetViewControl(currentMap, bounds.getCenter().toJSON(), 7);
+            attachResetViewControl(currentMap, bounds.getCenter().toJSON(), 7, handleReset);
         }
     } catch (error) {
         console.error('Error loading Trip details from API:', error);
