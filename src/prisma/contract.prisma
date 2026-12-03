@@ -76,3 +76,12 @@ model Routes {
   lng  Float
   name String
 }
+
+model RouteUnit {
+  id    Int    @id @default(autoincrement())
+  stage Int
+  lat   Float
+  lng   Float
+  name  String
+}
+

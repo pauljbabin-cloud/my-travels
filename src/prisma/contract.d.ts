@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'35854e3656e39e47c21130a489bd8a21aa06bea9084fcaa30b88a320e083594a'>;
+  StorageHashBase<'c78a5510ee0978ff1fafc9b6b5ca7a67bfbe9c83434587dbdc7e38b776899c6d'>;
 export type ExecutionHash =
   ExecutionHashBase<'c67435457df252808b2e914d8ca2ece2698740ab6304cc6c9a86559e8a34fdca'>;
 export type ProfileHash =
@@ -329,6 +329,14 @@ export namespace Models {
     type: FieldOutputTypes['public']['Places']['type'];
     readonly [RelationKeys]?: never;
   };
+  export type public_RouteUnit = {
+    id: FieldOutputTypes['public']['RouteUnit']['id'];
+    lat: FieldOutputTypes['public']['RouteUnit']['lat'];
+    lng: FieldOutputTypes['public']['RouteUnit']['lng'];
+    name: FieldOutputTypes['public']['RouteUnit']['name'];
+    stage: FieldOutputTypes['public']['RouteUnit']['stage'];
+    readonly [RelationKeys]?: never;
+  };
   export type public_Routes = {
     id: FieldOutputTypes['public']['Routes']['id'];
     lat: FieldOutputTypes['public']['Routes']['lat'];
@@ -392,6 +400,7 @@ export declare const models: {
   public: {
     Home: Models.public_Home;
     Places: Models.public_Places;
+    RouteUnit: Models.public_RouteUnit;
     Routes: Models.public_Routes;
     Trip: Models.public_Trip;
     TripDetail: Models.public_TripDetail;
@@ -565,6 +574,48 @@ type ContractBase = Omit<
                 readonly year: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly RouteUnit: {
+              columns: {
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly lat: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly lng: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly stage: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -860,6 +911,7 @@ type ContractBase = Omit<
   readonly roots: {
     readonly Home: { readonly namespace: 'public' & NamespaceId; readonly model: 'Home' };
     readonly Places: { readonly namespace: 'public' & NamespaceId; readonly model: 'Places' };
+    readonly RouteUnit: { readonly namespace: 'public' & NamespaceId; readonly model: 'RouteUnit' };
     readonly Routes: { readonly namespace: 'public' & NamespaceId; readonly model: 'Routes' };
     readonly Trip: { readonly namespace: 'public' & NamespaceId; readonly model: 'Trip' };
     readonly TripDetail: {
@@ -1003,6 +1055,42 @@ type ContractBase = Omit<
                 readonly name: { readonly column: 'name' };
                 readonly type: { readonly column: 'type' };
                 readonly year: { readonly column: 'year' };
+              };
+            };
+          };
+          readonly RouteUnit: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly lat: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly lng: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly stage: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'RouteUnit';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly lat: { readonly column: 'lat' };
+                readonly lng: { readonly column: 'lng' };
+                readonly name: { readonly column: 'name' };
+                readonly stage: { readonly column: 'stage' };
               };
             };
           };

@@ -85,6 +85,8 @@ export async function runMasterSequence(
             ? "Loading homes..."
             : params.TripDetails === 'places'
             ? "Loading places..."
+			: params.tripId	=== 'unitmap'
+            ? "Loading map data..."
             : "Loading trip data...";
 
     setLoadingMessage(initialMsg);

@@ -50,6 +50,13 @@ interface RouteCsvRow {
   name: string;
 }
 
+interface RouteUnitCsvRow {
+  stage: string;
+  lat: string;
+  lng: string;
+  name: string;
+}
+
 async function seedHomes() {
   const csvFilePath = path.join(process.cwd(), 'public', 'csvs', 'homes.csv');
   const fileContent = fs.readFileSync(csvFilePath, 'utf-8');
@@ -174,11 +181,41 @@ async function seedRoutes() {
   console.log(`Successfully seeded ${insertedCount} routes!`);
 }
 
+async function seedRouteUnits() {
+  const csvFilePath = path.join(process.cwd(), 'public', 'csvs', 'routeunit.csv');
+  const fileContent = fs.readFileSync(csvFilePath, 'utf-8');
+
+  const records = parse(fileContent, {
+    columns: true,
+    skip_empty_lines: true,
+    trim: true,
+  }) as RouteUnitCsvRow[];
+
+  console.log(`Found ${records.length} route units in CSV...`);
+
+  // Clear existing rows so re-running the seed doesn't create duplicates
+  const deletedCount = await db.orm.public.RouteUnit.where(() => all()).deleteAndCount();
+  console.log(`Cleared ${deletedCount} existing route units.`);
+
+  // Bulk insert all rows, parsing stage into an integer and lat/lng into floats
+  const insertedCount = await db.orm.public.RouteUnit.createAndCount(
+    records.map((row) => ({
+      stage: parseInt(row.stage, 10),
+      lat: parseFloat(row.lat),
+      lng: parseFloat(row.lng),
+      name: row.name,
+    }))
+  );
+
+  console.log(`Successfully seeded ${insertedCount} route units!`);
+}
+
 async function main() {
   await seedHomes();
   await seedPlaces();
   await seedTrips();
   await seedRoutes();
+  await seedRouteUnits();
 }
 
 main()

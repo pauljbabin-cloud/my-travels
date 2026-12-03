@@ -12,6 +12,10 @@
       "model": "Places",
       "namespace": "public"
     },
+    "RouteUnit": {
+      "model": "RouteUnit",
+      "namespace": "public"
+    },
     "Routes": {
       "model": "Routes",
       "namespace": "public"
@@ -197,6 +201,67 @@
               },
               "namespaceId": "public",
               "table": "Places"
+            }
+          },
+          "RouteUnit": {
+            "fields": {
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "lat": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "lng": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "name": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "stage": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "id": {
+                  "column": "id"
+                },
+                "lat": {
+                  "column": "lat"
+                },
+                "lng": {
+                  "column": "lng"
+                },
+                "name": {
+                  "column": "name"
+                },
+                "stage": {
+                  "column": "stage"
+                }
+              },
+              "namespaceId": "public",
+              "table": "RouteUnit"
             }
           },
           "Routes": {
@@ -810,6 +875,47 @@
               },
               "uniques": []
             },
+            "RouteUnit": {
+              "columns": {
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "lat": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "lng": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "name": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "stage": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "Routes": {
               "columns": {
                 "id": {
@@ -1148,7 +1254,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "35854e3656e39e47c21130a489bd8a21aa06bea9084fcaa30b88a320e083594a"
+    "storageHash": "c78a5510ee0978ff1fafc9b6b5ca7a67bfbe9c83434587dbdc7e38b776899c6d"
   },
   "execution": {
     "executionHash": "c67435457df252808b2e914d8ca2ece2698740ab6304cc6c9a86559e8a34fdca",

@@ -31,6 +31,13 @@ export function UnitMenu({ map } : UnitMenuProps) {
             });
             break;
 
+        case "Dieppe":
+            panToPlace(map, "Dieppe France");
+            map.setOptions({
+                zoom: 11
+            });
+            break;
+
         case "Holland":
             panToPlace(map, "Oosterhout");
             map.setOptions({
@@ -64,7 +71,8 @@ export function UnitMenu({ map } : UnitMenuProps) {
 						France {isFranceOpen ? "▲" : "▼"}
 					</button>
 					<div className="side-dropdown-content" style={{ display: isFranceOpen ? "block" : undefined }}>
-						<button onClick={() => onMenuClick("Normandy")} className="side-dropdown-item">Normandy</button>
+						<button onClick={() => onMenuClick("Normandy")} className="side-dropdown-item">Normandy area</button>
+						<button onClick={() => onMenuClick("Dieppe")} className="side-dropdown-item">Dieppe area</button>
 					</div>
 				</li>
 				<li><button onClick={() => onMenuClick("Holland")} className="side-nav-btn">Belgium and Holland</button></li>
