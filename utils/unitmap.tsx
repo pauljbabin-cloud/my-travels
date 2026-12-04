@@ -27,7 +27,7 @@ interface UnitMapParams {
 const STAGE_COLORS: string[] = [
   "#2563EB", // Blue
   "#D97706", // Amber
-  "#9333EA", // Purple
+  "#E7EA33", // Yellow
   "#0891B2", // Cyan
   "#000000", // Black
 ];

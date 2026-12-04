@@ -13,11 +13,19 @@ stage,lat,lng,name
 2,49.1533753979174,-0.376321461686745,France - Fleury-sur-Orne
 2,49.042861723504,-0.334510732858984,France – Bretteville-sur-Laize
 2,49.9081658004318,1.32599999603973,France – Chateau de Montigny
-2,49.941436236116,1.1423811246456,France – Greges
-3,49.941436236116,1.1423811246456,France – Greges
+2,49.941436236116,1.1423811246456,France - Greges - Advanced Dressing Station - September 2nd to 5th 1944
+2,50.460107065109,1.71724072491602,France – Sorrus – Casualty Clearing Post – September 6th 1944
+2,50.8209726414297,2.07513926727168,France – Nordausques - Advanced Dressing Station – September  7th to 9th 1944
+2,50.8659692560186,2.32488926727504,France – Bollezeele - Advanced Dressing Station – September 10th to 14th 1944
+2,50.9491941943623,2.1948827249526,France – Bourbourg - Advanced Dressing Station – September 15th to 18th 1944
+3,50.9491941943623,2.1948827249526,France – Bourbourg - Advanced Dressing Station – September 15th to 18th 1944
+3,51.2028478628922,4.49427853846462,Belgium – Antwerp Fort No 2 - Advanced Dressing Station – September 19th to 26th 1944
+3,51.3001274259858,4.69427853847198,Belgium - Westmalle - Advanced Dressing Station – September 27th to October 5th 1944
+3,51.3036813693871,4.48188435196531,Belgium - Hoge Kaart - Casualty Clearing Post – October 6th 1944
 3,51.1482480381154,4.54002145380304,"Brecht-Lierre, Belgium "
 4,51.1482480381154,4.54002145380304,"Brecht-Lierre, Belgium "
 4,51.8742523211723,5.74199999618641,Ewijk
 4,51.7628460580126,6.18286780967117,Beburg
-5,51.6715463532282,6.28434291151369,Germany - Uedem
+5,51.7628460580126,6.18286780967117,Beburg
+5,51.6715463532282,6.28434291151369,Germany – Uedem
 5,53.4062184389779,8.15419180666726,Varel
