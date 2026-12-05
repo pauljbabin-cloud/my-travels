@@ -22,9 +22,9 @@ lat,lng,address,from,to,description,type,image
 45.2778772,-66.0592159,Saint John - 77 Coburg St,1986,1990,4th apartment in Saint John,faHouseUser,blank
 45.3091796,-66.0249313,Saint John - 21 Sandpiper Rd,1990,2003,I bought a mini-home - married Denise in 2001,faHouseUser,blank
 45.2827290429399,-66.0551875484655,Saint John - 41 Meadow St,2003,2004,1st apartment with Denise,faHouseUser,blank
-45.2760358,-66.0518563,Saint John - 362 Union St,2004,2005,2nd apartment with Denise,faHouseUser,blank
+45.2760358,-66.0518563,Saint John - 362 Union St,2004,2005,2nd apartment with Denise,faHouseUser,Saint John - 362 Union St
 46.2232297,-64.5321685,Shediac - 58 la Batture St,2005,2011,1st apartment in Shediac,faHouseUser,blank
-46.2219171,-64.5456296,Shediac - 65 Calder St,2011,2013,2nd apartment in Shediac,faHouseUser,blank
+46.2219171,-64.5456296,Shediac - 65 Calder St,2011,2013,2nd apartment in Shediac,faHouseUser,Shediac - 65 Calder St
 46.2219825,-64.533242,Shediac - 442A Main St,2013,2017,3rd apartment in Shediac,faHouseUser,blank
 46.2223867,-64.5339489,Shediac - 340 Pascal-Poirier St,2017,2026,4th apartment in Shediac - Denise died Dec 24th 2025,faHouseUser,blank
 46.2229104,-64.5333937,Shediac - 366 Pascal-Poirier St,2026,Current,Care home without Denise,faHouseUser,blank

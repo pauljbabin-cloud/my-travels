@@ -196,7 +196,7 @@ function buildContent(details: any, fallbackIndex: number): HTMLDivElement {
             <div class="details">
                 <div style="display: flex; align-items: flex-start; gap: 12px;">
                     <a href="/slideshow?showId=${details.image}" target="_blank" class="slideshow-link" style="flex-shrink: 0;">
-                        <img id="myImage-${displayIndex}" src="/images/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block">
+                        <img id="myImage-${displayIndex}" src="/thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block">
                     </a>
                     <div class="details-text">
                         <div class="address" style="font-size: 24px;">${details.address}</div>

@@ -64,12 +64,12 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
             TripMap: gMap,
             tripId: "ctouk",
             TripHTML: `
-				<img src="/images/red.jpg" alt="Voyage from Quebec City to London" style="display: block; margin: 0 auto;">
-				<a href="/slideshow?showId=ctouk" target="_blank" class="slideshow-link" style="flex-shrink: 0;">
-                    <img id="myImage-ctouk" src="/images/s-ctouk.jpg" width="60" height="60" data-image="ctouk" class="center-block">
+				<img src="/thumbnails/red.jpg" alt="Voyage from Quebec City to London" style="display: block; margin: 0 auto;">
+				<a href="/slideshow?showId=Canada to UK" target="_blank" class="slideshow-link" style="flex-shrink: 0;">
+                    <img id="myImage-ctouk" src="/thumbnails/s-Canada to UK.jpg" width="60" height="60" data-image="ctouk" class="center-block">
 				</a>
 				<h4 class="my-2">Red line indcates the approximate course of the ship Arkadia that we (Mum, Michael and I) took from Quebec City docks to Tilbury Docks in London. We left on April 8th 1959 and arrived on April 16th 1959</h4>
-				<img src="/images/blue.jpg" alt="Flight from Heathrow to Toronto" style="display: block; margin: 0 auto;">
+				<img src="/thumbnails/blue.jpg" alt="Flight from Heathrow to Toronto" style="display: block; margin: 0 auto;">
 				<h4 class="my-2">On April 4th 1978 I returned to Toronto by myself flying roughly the blue line from Heathrow</h4>
 			`,
             TripRoute: "",
