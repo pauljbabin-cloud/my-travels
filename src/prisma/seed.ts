@@ -57,6 +57,11 @@ interface RouteUnitCsvRow {
   name: string;
 }
 
+interface AlbumCsvRow {
+  Album: string;
+  Description: string;
+}
+
 async function seedHomes() {
   const csvFilePath = path.join(process.cwd(), 'public', 'csvs', 'homes.csv');
   const fileContent = fs.readFileSync(csvFilePath, 'utf-8');
@@ -210,12 +215,40 @@ async function seedRouteUnits() {
   console.log(`Successfully seeded ${insertedCount} route units!`);
 }
 
+async function seedAlbums() {
+  const csvFilePath = path.join(process.cwd(), 'public', 'csvs', 'albums.csv');
+  const fileContent = fs.readFileSync(csvFilePath, 'utf-8');
+
+  const records = parse(fileContent, {
+    columns: true,
+    skip_empty_lines: true,
+    trim: true,
+  }) as AlbumCsvRow[];
+
+  console.log(`Found ${records.length} albums in CSV...`);
+
+  // Clear existing rows so re-running the seed doesn't create duplicates
+  const deletedCount = await db.orm.public.Albums.where(() => all()).deleteAndCount();
+  console.log(`Cleared ${deletedCount} existing albums.`);
+
+  // Bulk insert all rows
+  const insertedCount = await db.orm.public.Albums.createAndCount(
+    records.map((row) => ({
+      album: row.Album,
+      description: row.Description ?? '',
+    }))
+  );
+
+  console.log(`Successfully seeded ${insertedCount} albums!`);
+}
+
 async function main() {
   await seedHomes();
   await seedPlaces();
   await seedTrips();
   await seedRoutes();
   await seedRouteUnits();
+  await seedAlbums();
 }
 
 main()

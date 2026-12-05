@@ -4,6 +4,10 @@
   "target": "postgres",
   "profileHash": "3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2",
   "roots": {
+    "Albums": {
+      "model": "Albums",
+      "namespace": "public"
+    },
     "Home": {
       "model": "Home",
       "namespace": "public"
@@ -41,6 +45,47 @@
     "namespaces": {
       "public": {
         "models": {
+          "Albums": {
+            "fields": {
+              "album": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "album": {
+                  "column": "album"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "id": {
+                  "column": "id"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Albums"
+            }
+          },
           "Home": {
             "fields": {
               "address": {
@@ -773,6 +818,37 @@
       "public": {
         "entries": {
           "table": {
+            "Albums": {
+              "columns": {
+                "album": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "Home": {
               "columns": {
                 "address": {
@@ -1254,7 +1330,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "c78a5510ee0978ff1fafc9b6b5ca7a67bfbe9c83434587dbdc7e38b776899c6d"
+    "storageHash": "84766cc68d866f45752c13820be561100f0af8fd259540be4b905948e66c0b8b"
   },
   "execution": {
     "executionHash": "c67435457df252808b2e914d8ca2ece2698740ab6304cc6c9a86559e8a34fdca",

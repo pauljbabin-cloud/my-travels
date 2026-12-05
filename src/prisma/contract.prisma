@@ -85,3 +85,9 @@ model RouteUnit {
   name  String
 }
 
+model Albums {
+  id    Int    @id @default(autoincrement())
+  album String
+  description  String
+}
+

@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'c78a5510ee0978ff1fafc9b6b5ca7a67bfbe9c83434587dbdc7e38b776899c6d'>;
+  StorageHashBase<'84766cc68d866f45752c13820be561100f0af8fd259540be4b905948e66c0b8b'>;
 export type ExecutionHash =
   ExecutionHashBase<'c67435457df252808b2e914d8ca2ece2698740ab6304cc6c9a86559e8a34fdca'>;
 export type ProfileHash =
@@ -309,6 +309,12 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_Albums = {
+    album: FieldOutputTypes['public']['Albums']['album'];
+    description: FieldOutputTypes['public']['Albums']['description'];
+    id: FieldOutputTypes['public']['Albums']['id'];
+    readonly [RelationKeys]?: never;
+  };
   export type public_Home = {
     address: FieldOutputTypes['public']['Home']['address'];
     description: FieldOutputTypes['public']['Home']['description'];
@@ -398,6 +404,7 @@ export namespace Models {
 
 export declare const models: {
   public: {
+    Albums: Models.public_Albums;
     Home: Models.public_Home;
     Places: Models.public_Places;
     RouteUnit: Models.public_RouteUnit;
@@ -427,6 +434,36 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly Albums: {
+              columns: {
+                readonly album: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly Home: {
               columns: {
                 readonly address: {
@@ -909,6 +946,7 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly Albums: { readonly namespace: 'public' & NamespaceId; readonly model: 'Albums' };
     readonly Home: { readonly namespace: 'public' & NamespaceId; readonly model: 'Home' };
     readonly Places: { readonly namespace: 'public' & NamespaceId; readonly model: 'Places' };
     readonly RouteUnit: { readonly namespace: 'public' & NamespaceId; readonly model: 'RouteUnit' };
@@ -925,6 +963,32 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly Albums: {
+            readonly fields: {
+              readonly album: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'Albums';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly album: { readonly column: 'album' };
+                readonly description: { readonly column: 'description' };
+                readonly id: { readonly column: 'id' };
+              };
+            };
+          };
           readonly Home: {
             readonly fields: {
               readonly address: {

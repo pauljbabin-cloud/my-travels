@@ -98,6 +98,7 @@ export default function MapPage() {
 						<li className={`dropdown family-dropdown ${openDropdown === "family" ? "active" : ""}`}>
 							<button className="dropdown-btn" onClick={() => toggleDropdown("family")}>Family memories</button>
 							<div className="dropdown-content">
+								<button onClick={() => onMenuClick("albums")} className="dropdown-item">Albums</button>
 								<div className={`sub-dropdown ${openSubDropdown === "denise" ? "active" : ""}`}>
 									<button type="button" className="dropdown-item sub-dropdown-btn" onClick={() => toggleSubDropdown("denise")}>
 										<span>Denise</span>
@@ -163,14 +164,31 @@ export default function MapPage() {
 
 					{/* Scrollable Content */}
 					<div className="aside-content">
-						{targetTrip ? (
-							<Trip params={targetTrip} />
-						) : (
-							<h4 className='first-element'>Select from the menu to see my homes and travels mapped using Google Maps</h4>
+						{currentAction !== "albums" && (
+							targetTrip ? (
+								<Trip params={targetTrip} />
+							) : (
+								<h4 className='first-element'>Select from the menu to see my homes and travels mapped using Google Maps</h4>
+							)
 						)}
 					</div>
 				</aside>
-				<main ref={mapRef} id="map" className="map-container" />
+				<main 
+					ref={mapRef} 
+					id="map" 
+					className="map-container" 
+					style={{ display: currentAction === "albums" ? "none" : "block" }}
+				/>
+				<div
+					id="albums-container"
+					className="map-container"
+					style={{
+						display: currentAction === "albums" ? "block" : "none",
+						overflowY: "auto",
+						padding: "1.5rem",
+						backgroundColor: "#f9fafb",
+					}}
+				/>
 			</div>
 		</div>
 	);

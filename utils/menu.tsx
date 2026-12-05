@@ -4,6 +4,7 @@ import { ShowShipVoyage } from "./showshipvoyage";
 import { ShowHeathrowTorontoFlight } from "./showheathrowtorontoflight";
 import { ArgentiaFerryRoute } from "./ferry";
 import { BiloxiRoute } from "./biloxi";
+import { ShowAlbums } from "./showalbums";
 import { ClearEverything } from "./cleareverything";
 import { TripParams } from "./types";
 import { attachResetViewControl, removeResetViewControl } from "./tripState";
@@ -259,6 +260,11 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
         window.open(`/slideshow?showId=${action}`, "_blank", "noopener,noreferrer");
         break;
     }
+	
+	case "albums": {
+		await ShowAlbums(sidebar);
+		break;
+	}
 
     default:
         break;
