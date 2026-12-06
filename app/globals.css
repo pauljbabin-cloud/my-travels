@@ -7,7 +7,7 @@
   --camera-color: white;
   --campground-color: green;
   --gas-pump-color: #B2BFED;
-  --awesome-color: 56BABA;
+  --awesome-color: #56BABA;
   --border-color: #D10221;
 }
 
@@ -20,6 +20,7 @@ html, body {
   margin: 0;
   padding: 0;
   font-family: Arial, sans-serif;
+  overflow: hidden;
 }
 
 .header {
@@ -27,6 +28,8 @@ html, body {
   background-color: white;
   color: #2c3e50;
   text-align: center;
+  position: relative;
+  z-index: 1000;
 }
 
 .footer {
@@ -554,9 +557,9 @@ ul {
   display: flex;
   flex: 1;
   min-height: 0;
-  height: 100%;
   width: 100%;
   flex-direction: row;
+  overflow: hidden;
 }
 
 .aside {
@@ -630,7 +633,6 @@ ul {
   flex: 1;
   display: flex;
   min-height: 0;
-  overflow: hidden;
   flex-direction: column;
 }
 
@@ -648,9 +650,15 @@ ul {
 
 .map-container {
   width: 75%;
-  flex-grow: 1;
+  flex: 1;
+  min-height: 0;
   height: 100%;
   background-color: #f3f4f6;
+  box-sizing: border-box;
+}
+
+#albums-container {
+  overflow-y: auto;
 }
 
 /* ========================================= RESPONSIVE BREAKPOINT (Phones & Tablets) ========================================= */
@@ -731,8 +739,9 @@ ul {
 
   .map-container {
     flex: 1;
+    min-height: 0;
     width: 100%;
-    height: 100%;
+    height: auto;
   }
 
   .aside {
@@ -740,6 +749,7 @@ ul {
     min-width: 100%;
     max-width: 100%;
     height: 45%;
+    flex-shrink: 0;
     border-right: none;
     border-top: 2px solid #9ca3af;
     box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
@@ -782,4 +792,3 @@ ul {
 .first-element {
   flex-shrink: 0;
 }
-

@@ -6,21 +6,21 @@ year,lat,lng,title,description,image,type
 1987,48.6738829087249,-54.0338464881179,Glovertown NL - Gas stop<br />301 km from St. John's,Glovertown NL - Gas stop,blank,faGasPump
 1987,49.9275034512572,-56.212224882025,Baie Verte NL - Gas stop<br />294 km from Glovertown,Baie Verte NL - Gas stop,blank,faGasPump
 1987,49.2340285473795,-57.4632910418626,Cormack - Gas stop<br />325 km from Baie Verte,Cormack NL - Gas stop,blank,faGasPump
-1987,49.7810691920157,-57.8413110246409,Western Brook - absolutely stunning boat ride ,Western Brook NL,westernbrook,faCamera
-1987,46.7392200553657,-64.9772943720942,Saint-Louis-de-Kent,Saint-Louis-de-Kent NB,stl2,faCamera
-1987,46.7165677677685,-65.0106103109893,Uncle Jean-Baptiste's farm in Pont-du-Milieu,Pont-du-Milieu NB,stl3,faCamera
+1987,49.7810691920157,-57.8413110246409,Western Brook - absolutely stunning boat ride ,Western Brook NL,Western Brook,faCamera
+1987,46.7392200553657,-64.9772943720942,Saint-Louis-de-Kent,Saint-Louis-de-Kent NB,Saint-Louis-de-Kent,faCamera
+1987,46.7165677677685,-65.0106103109893,Uncle Jean-Baptiste's farm in Pont-du-Milieu,Pont-du-Milieu NB,Pont-du-Milieu,faCamera
 1989,43.7004641593055,-79.7182975826425,Brampton - starting and ending point,Brampton - starting and ending point,blank,faS
-1989,43.1933481255342,-79.5783465116702,Grimsby - stayed the night with cousin Connie - 16th,Grimsby - 16th,grimsby,faBed
+1989,43.1933481255342,-79.5783465116702,Grimsby - stayed the night with cousin Connie - 16th,Grimsby - 16th,Grimsby,faBed
 1989,43.1859447630041,-79.4766304083881,Beamsville - Gas stop<br />102 km from Brampton,Gas stop - 17th,blank,faGasPump
-1989,43.0887399383086,-79.1422200725294,Fonthill KOA campground - 17/18th,Fonthill - 17/18th,fonthill,faCampground
-1989,43.0804175491098,-79.076812528655,Niagara Falls tour of the attractions,Niagara Falls - 18th,niagarafalls,faCamera
+1989,43.0887399383086,-79.1422200725294,Fonthill KOA campground - 17/18th,Fonthill - 17/18th,Fonthill KOA campground,faCampground
+1989,43.0804175491098,-79.076812528655,Niagara Falls tour of the attractions,Niagara Falls - 18th,Niagara Falls 1989,faCamera
 1989,42.6257081584144,-80.4639395423062,Port Rowan - Gas stop<br />391 km from Beamsville,Gas stop - 19th,blank,faGasPump
-1989,42.5812774663287,-80.39080227645,Long Point Provincial Park - 19th,Long Point - 19th,longpoint,faCampground
-1989,42.7730184849169,-80.9829422598583,Aylmer - parked in cousin David's driveway - 20th,Aylmer - 20th,aylmer,faBed
+1989,42.5812774663287,-80.39080227645,Long Point Provincial Park - 19th,Long Point - 19th,Long Point Provincial Park,faCampground
+1989,42.7730184849169,-80.9829422598583,Aylmer - parked in cousin David's driveway - 20th,Aylmer - 20th,Aylmer,faBed
 1989,42.7792816208295,-81.208236744843,St. Thomas - visited Mum's friend Adelaide also saw the Jumbo statue,St. Thomas - 20th,blank,faFontAwesome
-1989,42.6734505343458,-81.36366910446,Southwold Earthworks National Historic Site,Southwold Earthworks - 20th,southwold,faCamera
-1989,42.0904993750781,-82.4427610321203,Wheatley Provincial Park - 21st/22nd,Wheatley - 21st/22nd,wheatley,faCampground
-1989,41.9322029679222,-82.5130666269194,Point Pelee National Park,Point Pelee National Park,pelee,faCamera
+1989,42.6734505343458,-81.36366910446,Southwold Earthworks National Historic Site,Southwold Earthworks - 20th,Southwold Earthworks,faCamera
+1989,42.0904993750781,-82.4427610321203,Wheatley Provincial Park - 21st/22nd,Wheatley - 21st/22nd,Wheatley Provincial Park,faCampground
+1989,41.9322029679222,-82.5130666269194,Point Pelee National Park,Point Pelee National Park,Point Pelee National Park,faCamera
 1989,42.0355640903996,-82.9158200554863,Harrow - Gas stop<br />394 km from Port Rowan,Gas stop - 23rd,blank,faGasPump
 1989,42.2452939449676,-82.9336019002206,Windsor KOA campground - 23rd,Windsor - 23rd,blank,faCampground
 1989,43.2470163778011,-81.8447136337682,Pinery Provincial Park - 24th,Pinery - 24th,blank,faCampground
@@ -34,29 +34,29 @@ year,lat,lng,title,description,image,type
 1989,44.205312191705,-79.6530894576713,Bradford KOA campground - 29th,Bradford - 29th,blank,faCampground
 2001,45.3091796,-66.0249313,Saint John - starting and ending point,Saint John - starting and ending point,blank,faS
 2001,46.0959206670927,-64.7649615075708,Moncton - stopped to see a friend,Moncton,blank,faFontAwesome
-2001,46.74354347424,-60.8806644651691,The Skyline Trailhead,The Skyline Trailhead,skyline,faCamera
-2001,46.6284243523563,-60.420231040521,The Cape Smokey ski lift,The Cape Smokey ski lift,smokey,faCamera
-2001,45.8920751721319,-59.9862850155069,The Fortress of Louisbourg,The Fortress of Louisbourg,louisbourg,faCamera
+2001,46.74354347424,-60.8806644651691,The Skyline Trailhead,The Skyline Trailhead,Skyline Trailhead,faCamera
+2001,46.6284243523563,-60.420231040521,The Cape Smokey ski lift,The Cape Smokey ski lift,The Cape Smokey ski lift,faCamera
+2001,45.8920751721319,-59.9862850155069,The Fortress of Louisbourg,The Fortress of Louisbourg,The Fortress of Louisbourg,faCamera
 2002,51.469399796804,-0.45161258664822,Heathrow airport - starting and ending point,Heathrow airport - starting and ending point,blank,faS
 2002,51.6270441938028,-0.750915202140136,High Wycombe - Stayed with Uncle Peter for two nights,High Wycombe - Stayed with Uncle Peter for two nights,blank,faBed
 2002,52.9563306800316,0.8461251823592,Wells-next-the-Sea - stayed at Ilex House B & B,Wells-next-the-Sea - stayed at Ilex House B & B,blank,faBed
-2002,52.9340861660064,1.28906956933518,Cromer - showing Denise around the area,Cromer - showing Denise around the area,cromer,faCamera
-2002,52.9511051190827,0.801966756878872,Holkham Hall - showing Denise a beautiful place near Wells,Holkham Hall - showing Denise a beautiful place near Wells,holkhamd,faCamera
-2002,53.7597012524483,-0.368966232504272,Hull - stayed with Michael,Hull - stayed with Michael,hull,faBed
-2002,53.9622535348947,-1.08050919857973,York - sightseeing,York - sightseeing,york,faCamera
+2002,52.9340861660064,1.28906956933518,Cromer - showing Denise around the area,Cromer - showing Denise around the area,Cromer,faCamera
+2002,52.9511051190827,0.801966756878872,Holkham Hall - showing Denise a beautiful place near Wells,Holkham Hall - showing Denise a beautiful place near Wells,Holkham Hall 2002,faCamera
+2002,53.7597012524483,-0.368966232504272,Hull - stayed with Michael,Hull - stayed with Michael,Hull 2002,faBed
+2002,53.9622535348947,-1.08050919857973,York - sightseeing,York - sightseeing,York,faCamera
 2008,46.2232297,-64.5321685,Shediac - starting and ending point,Shediac - starting and ending point,blank,faS
-2008,46.2974190550116,-67.5274867562801,Hartland N.B. - June 9,Hartland N.B. - June 9,hartland,faCamera
-2008,47.0515227375445,-67.7380950702414,Grand Falls N.B. - June 9,Grand Falls N.B. - June 9,grandfalls,faCamera
+2008,46.2974190550116,-67.5274867562801,Hartland N.B. - June 9,Hartland N.B. - June 9,Hartland,faCamera
+2008,47.0515227375445,-67.7380950702414,Grand Falls N.B. - June 9,Grand Falls N.B. - June 9,Grand Falls,faCamera
 2008,47.3950911645076,-68.3535785432321,Edmundston N.B. motel - June 9/10,Edmundston N.B. motel - June 9/10,blank,faBed
-2008,46.8894807561209,-71.1473334940303,Montmoency Falls QC - June 10,Montmoency Falls QC - June 10,montmoencyfalls,faCamera
+2008,46.8894807561209,-71.1473334940303,Montmoency Falls QC - June 10,Montmoency Falls QC - June 10,Montmoency Falls,faCamera
 2008,46.7621490705801,-71.3002181060552,Quebec City QC motel - June 10/11,Quebec City QC motel - June 10/11,blank,faBed
-2008,46.8117479691721,-71.2071410721413,Old Quebec City QC - June 11,Old Quebec City QC - June 11,quebec,faCamera
+2008,46.8117479691721,-71.2071410721413,Old Quebec City QC - June 11,Old Quebec City QC - June 11,Old Quebec City,faCamera
 2008,43.441524640368,-79.6763099332456,Lions Foundation of Canada Dog Guides HQ at Oakville,Lions Foundation of Canada Dog Guides HQ at Oakville,oakville,faCamera
 2008,43.0895798153413,-79.0950451860598,Niagara Falls hotel - June 12/20,Niagara Falls hotel - June 12/20,blank,faBed
-2008,43.4980053511675,-80.3438858125646,Lions Foundation of Canada Dog Guides Breslau is a specialized breeding and training facility for future service and guide dogs,Lions Foundation of Canada Dog Guides Breslau is a specialized breeding and training facility for future service and guide dogs,breslau,faCamera
-2008,43.0790131100412,-79.078635636834,Niagara Falls vacation - June 12/20,Niagara Falls vacation - June 12/20,niagara,faCamera
+2008,43.4980053511675,-80.3438858125646,Lions Foundation of Canada Dog Guides Breslau is a specialized breeding and training facility for future service and guide dogs,Lions Foundation of Canada Dog Guides Breslau is a specialized breeding and training facility for future service and guide dogs,Breslau,faCamera
+2008,43.0790131100412,-79.078635636834,Niagara Falls vacation - June 12/20,Niagara Falls vacation - June 12/20,Niagara Falls,faCamera
 2008,45.4539539371953,-75.5161629883607,Ottawa staying with Denise's brother Bob - June 20/22,Ottawa staying with Denise's brother Bob - June 20/22,blank,faBed
-2008,45.4236738571366,-75.6979091391596,Ottawa sightseeing - June 20/22,Ottawa sightseeing - June 20/22,ottawa,faCamera
+2008,45.4236738571366,-75.6979091391596,Ottawa sightseeing - June 20/22,Ottawa sightseeing - June 20/22,Ottawa,faCamera
 1990,45.2778772,-66.0592159,Saint John - starting and ending point,Saint John - starting and ending point,blank,faS
 1990,44.0039402180739,-69.6720258790664,Wiscasset ME - Gas stop<br />394 km from Saint John,Wiscasset ME -Gas stop 5/27,blank,faGasPump
 1990,43.2047259674658,-71.535904864495,Concord NY - Gas stop<br />214 km from Wiscasset,Concord NY - Gas stop 5/28,blank,faGasPump
@@ -67,8 +67,8 @@ year,lat,lng,title,description,image,type
 1990,42.8056629451612,-73.9469473385766,Schenectady NY - Gas stop<br />507 km from Grimsby,Schenectady NY - Gas stop 6/7,blank,faGasPump
 1990,43.6333895019779,-70.3146116918716,Portland ME - Gas stop<br />393 km from Schenectady NY,Portland ME - Gas stop 6/8,blank,faGasPump
 2000,45.3091796,-66.0249313,Saint John - starting and ending point,Saint John - starting and ending point,blank,faS
-2000,47.4341552698212,-69.9532752383089,Saint-Pac&ocirc;me -Gas stop<br />549 km from Saint John,Saint-Pac&ocirc;me - Gas stop,blank,faGasPump
-2000,46.762688066642,-71.3017027383495,Quebec City - Gas stop<br /> 142 km from Saint-Pac&ocirc;me,Quebec City - Gas stop,blank,faGasPump
+2000,47.4341552698212,-69.9532752383089,Saint-Pacome -Gas stop<br />549 km from Saint John,Saint-Pacome - Gas stop,blank,faGasPump
+2000,46.762688066642,-71.3017027383495,Quebec City - Gas stop<br /> 142 km from Saint-Pac&ocirc,Quebec City - Gas stop,blank,faGasPump
 2000,45.3081786358957,-75.9155108984349,Kanata - Gas stop<br />468 km from Quebec City,Kanata - Gas stop,blank,faGasPump
 2000,43.4671205063809,-80.4553257859498,Kitchner - Gas stop<br />467 km from Kanata,Kitchner - Gas stop,blank,faGasPump
 2000,43.1951932307329,-79.563872457497,Grimsby - Gas stop<br />196 km from Kitchner,Grimsby - Gas stop,blank,faGasPump
@@ -79,7 +79,7 @@ year,lat,lng,title,description,image,type
 1944,51.0790174245042,1.14190891728238,England  - Folkestone - unit stationed here waiting for orders to leave for France.<br />In 1944 they were called the Shorncliffe Barracks (now Sir John Moore Barracks).<br />Note interesting term for the V1 flying bomb is Robot.<br />Unit left Folkestone on July 3rd 1944<br />Also see that the Gurkhas have been using the barracks since 2000,England - Folkestone,blank,faS
 1944,50.8227142769441,-0.137704481853744,England - Brighton Royal Pavilion - Edmond was on leave here,England - Brighton Royal Pavilion,Brighton,gb
 1944,51.6174998394322,0.017901688294659,England  - Overlord Marshalling Area T - unit stayed here from July 3rd to July 5th 1944,England - Overlord Marshalling Area T,blank,faCampground
-1944,51.5094756410521,0.00426125648660427,England  - Unit arrived at the East India docks on July 5th 1944 and embarked on the ship 'Fort Biloxi' ready to voyage to France,England - At the East India docks,fort,faCamera
+1944,51.5094756410521,0.00426125648660427,England  - Unit arrived at the East India docks on July 5th 1944 and embarked on the ship 'Fort Biloxi' ready to voyage to France,England - At the East India docks,Ship 'Fort Biloxi',faCamera
 1944,49.3422528822108,-0.583456333323087,France - Asnelles - landing point - July 9th 1944,France - Asnelles,Map - July 9th 1944,faS
 1944,49.3274104150542,-0.60118495702679,France - Le Buhot - assembly area - night of July 9th 1944,France - Le Buhot,blank,faFontAwesome
 1944,49.3278939116036,-0.645154283639738,France - La Noe - concentration area - July 9th to 11th 1944,France - La Noe,blank,fr
@@ -104,5 +104,5 @@ year,lat,lng,title,description,image,type
 1944,51.8742523211723,5.74199999618641,Holland - Ewijk - Advanced Dressing Station - November 4th 1944 to February 24th 1945,Holland - Ewijk,blank,nl
 1944,51.6715463532282,6.28434291151369,Germany - Uedem - Advanced Dressing Station - March 1st to 11th 1945,Germany - Uedem,blank,faTruckMedical
 1944,51.7628460580126,6.18286780967117,Germany - Bedburg-Hau - Advanced Dressing Station - February 25th to 28th 1945,Germany - Bedburg-Hau,blank,faTruckMedical
-1944,48.8598272592945,2.32688326103226,France - Paris - Canada Club - April 18th to 25th 1945,,Paris,fr
+1944,48.8598272592945,2.32688326103226,France - Paris - Canada Club - April 18th to 25th 1945,France - Paris,Paris,fr
 1944,53.4062184389779,8.15419180666726,Germany - Varel - Advanced Dressing Station - May 17th to June 30th 1945,Germany - Varel,blank,faTruckMedical

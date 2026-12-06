@@ -57,8 +57,23 @@ export default function MapPage() {
 	};
 
 	return (
-		<div className="page-container">
-			<header className="header">
+		<div
+			className="page-container"
+			style={{
+				display: "flex",
+				flexDirection: "column",
+				height: "100vh",
+				overflow: "hidden",
+			}}
+		>
+			<header
+				className="header"
+				style={{
+					flexShrink: 0,
+					position: "relative",
+					zIndex: 1000,
+				}}
+			>
 				<nav className="navbar">
 					<div className="navbar-header">
 						<button onClick={() => onMenuClick("goHome")} className="nav-btn brand-btn">
@@ -135,7 +150,14 @@ export default function MapPage() {
 				</nav>
 			</header>
 
-			<div className="main-layout">
+			<div
+				className="main-layout"
+				style={{
+					flex: 1,
+					minHeight: 0,
+					overflow: "hidden",
+				}}
+			>
 				<aside 
 					ref={sidebarRef} 
 					id="sidebar" 
@@ -184,6 +206,8 @@ export default function MapPage() {
 					className="map-container"
 					style={{
 						display: currentAction === "albums" ? "block" : "none",
+						flex: 1,
+						height: "100%",
 						overflowY: "auto",
 						padding: "1.5rem",
 						backgroundColor: "#f9fafb",

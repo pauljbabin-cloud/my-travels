@@ -70,13 +70,17 @@ export async function ShowAlbums(sidebar?: HTMLElement | null) {
 			</div>
 		`;
 
-		// Make only available letters jump to their matching section in the main container
+		// Scroll directly inside #albums-container so the outer page and header never scroll off-screen
 		asideContent.querySelectorAll<HTMLButtonElement>(".album-letter-btn").forEach((btn) => {
 			btn.addEventListener("click", () => {
 				const letter = btn.dataset.letter;
 				const targetSection = document.getElementById(`album-group-${letter}`);
-				if (targetSection) {
-					targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+				if (targetSection && albumsContainer) {
+					const topOffset = targetSection.offsetTop - albumsContainer.offsetTop;
+					albumsContainer.scrollTo({
+						top: topOffset,
+						behavior: "smooth",
+					});
 				}
 			});
 		});
