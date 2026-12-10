@@ -55,6 +55,7 @@ model Places {
   title   String
   image   String
   type    String
+  link    String
 }
 
 model Trips {
@@ -66,6 +67,7 @@ model Trips {
   description String
   image       String
   type        String
+  link        String
 }
 
 model Routes {

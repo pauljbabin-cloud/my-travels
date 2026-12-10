@@ -22,9 +22,9 @@ export async function GET() {
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { address, title, image, type } = body;
+        const { address, title, image, type, link } = body;
 
-        if (!address || !title || !image || !type) {
+        if (!address || !title || !image || !type || !link) {
             return NextResponse.json({
                 error: "Missing required fields"
             }, {
@@ -37,6 +37,7 @@ export async function POST(request: Request) {
             title,
             image,
             type,
+			link,
         });
 
         return NextResponse.json(newPlace, {

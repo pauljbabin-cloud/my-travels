@@ -210,6 +210,13 @@
                   "kind": "scalar"
                 }
               },
+              "link": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "title": {
                 "nullable": false,
                 "type": {
@@ -236,6 +243,9 @@
                 },
                 "image": {
                   "column": "image"
+                },
+                "link": {
+                  "column": "link"
                 },
                 "title": {
                   "column": "title"
@@ -640,6 +650,13 @@
                   "kind": "scalar"
                 }
               },
+              "link": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "lng": {
                 "nullable": false,
                 "type": {
@@ -683,6 +700,9 @@
                 },
                 "lat": {
                   "column": "lat"
+                },
+                "link": {
+                  "column": "link"
                 },
                 "lng": {
                   "column": "lng"
@@ -927,6 +947,11 @@
                   "nullable": false
                 },
                 "image": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "link": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -1208,6 +1233,11 @@
                   "dataType": "pg/float8",
                   "nullable": false
                 },
+                "link": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
                 "lng": {
                   "codecId": "pg/float8@1",
                   "dataType": "pg/float8",
@@ -1330,7 +1360,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "84766cc68d866f45752c13820be561100f0af8fd259540be4b905948e66c0b8b"
+    "storageHash": "ead27ead8138fe8931945d8ea3f42a3d2f5aff56f8d99845bf4258b327efe325"
   },
   "execution": {
     "executionHash": "c67435457df252808b2e914d8ca2ece2698740ab6304cc6c9a86559e8a34fdca",

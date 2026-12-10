@@ -31,10 +31,24 @@ export function UnitMenu({ map } : UnitMenuProps) {
             });
             break;
 
-        case "Dieppe":
-            panToPlace(map, "Dieppe France");
+        case "Falaise":
+            panToPlace(map, "Potigny France");
             map.setOptions({
                 zoom: 11
+            });
+            break;
+
+        case "Dieppe":
+            panToPlace(map, "Chaussoy-Epagny France");
+            map.setOptions({
+                zoom: 8
+            });
+            break;
+
+        case "Calais":
+            panToPlace(map, "Hazebrouck France");
+            map.setOptions({
+                zoom: 9
             });
             break;
 
@@ -72,7 +86,9 @@ export function UnitMenu({ map } : UnitMenuProps) {
 					</button>
 					<div className="side-dropdown-content" style={{ display: isFranceOpen ? "block" : undefined }}>
 						<button onClick={() => onMenuClick("Normandy")} className="side-dropdown-item">Normandy area</button>
+						<button onClick={() => onMenuClick("Falaise")} className="side-dropdown-item">Falaise area</button>				
 						<button onClick={() => onMenuClick("Dieppe")} className="side-dropdown-item">Dieppe area</button>
+						<button onClick={() => onMenuClick("Calais")} className="side-dropdown-item">Calais area</button>
 					</div>
 				</li>
 				<li><button onClick={() => onMenuClick("Holland")} className="side-nav-btn">Belgium and Holland</button></li>

@@ -30,6 +30,7 @@ interface PlaceCsvRow {
   title: string;
   image: string;
   type: string;
+  link: string;
 }
 
 interface TripCsvRow {
@@ -40,6 +41,7 @@ interface TripCsvRow {
   description: string;
   image: string;
   type: string;
+  link: string;
 }
 
 interface RouteCsvRow {
@@ -118,6 +120,7 @@ async function seedPlaces() {
       title: row.title,
       image: row.image,
       type: row.type,
+	  link: row.link,
     }))
   );
 
@@ -150,6 +153,7 @@ async function seedTrips() {
       description: row.description,
       image: row.image,
       type: row.type,
+	  link: row.link,
     }))
   );
 

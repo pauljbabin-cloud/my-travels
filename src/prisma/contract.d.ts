@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'84766cc68d866f45752c13820be561100f0af8fd259540be4b905948e66c0b8b'>;
+  StorageHashBase<'ead27ead8138fe8931945d8ea3f42a3d2f5aff56f8d99845bf4258b327efe325'>;
 export type ExecutionHash =
   ExecutionHashBase<'c67435457df252808b2e914d8ca2ece2698740ab6304cc6c9a86559e8a34fdca'>;
 export type ProfileHash =
@@ -331,6 +331,7 @@ export namespace Models {
     address: FieldOutputTypes['public']['Places']['address'];
     id: FieldOutputTypes['public']['Places']['id'];
     image: FieldOutputTypes['public']['Places']['image'];
+    link: FieldOutputTypes['public']['Places']['link'];
     title: FieldOutputTypes['public']['Places']['title'];
     type: FieldOutputTypes['public']['Places']['type'];
     readonly [RelationKeys]?: never;
@@ -382,6 +383,7 @@ export namespace Models {
     id: FieldOutputTypes['public']['Trips']['id'];
     image: FieldOutputTypes['public']['Trips']['image'];
     lat: FieldOutputTypes['public']['Trips']['lat'];
+    link: FieldOutputTypes['public']['Trips']['link'];
     lng: FieldOutputTypes['public']['Trips']['lng'];
     title: FieldOutputTypes['public']['Trips']['title'];
     type: FieldOutputTypes['public']['Trips']['type'];
@@ -549,6 +551,12 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly image: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly link: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -825,6 +833,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly link: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
                 readonly lng: {
                   readonly dataType: 'pg/float8';
                   readonly codecId: 'pg/float8@1';
@@ -1059,6 +1073,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly link: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly title: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1076,6 +1094,7 @@ type ContractBase = Omit<
                 readonly address: { readonly column: 'address' };
                 readonly id: { readonly column: 'id' };
                 readonly image: { readonly column: 'image' };
+                readonly link: { readonly column: 'link' };
                 readonly title: { readonly column: 'title' };
                 readonly type: { readonly column: 'type' };
               };
@@ -1314,6 +1333,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
               };
+              readonly link: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly lng: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
@@ -1340,6 +1363,7 @@ type ContractBase = Omit<
                 readonly id: { readonly column: 'id' };
                 readonly image: { readonly column: 'image' };
                 readonly lat: { readonly column: 'lat' };
+                readonly link: { readonly column: 'link' };
                 readonly lng: { readonly column: 'lng' };
                 readonly title: { readonly column: 'title' };
                 readonly type: { readonly column: 'type' };

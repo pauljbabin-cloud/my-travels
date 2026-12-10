@@ -7,7 +7,7 @@ import {
 } from "./tripState";
 import { initGoogleLibraries } from "@/utils/initGoogleLibraries";
 import { icon as faIcon } from '@fortawesome/fontawesome-svg-core';
-import { faHospitalUser, faHouseUser, faSchool, faCaravan, faGasPump, faCamera, faBed, faCampground, faFontAwesome, faS, faTruckMedical } from '@fortawesome/free-solid-svg-icons';
+import { faHospitalUser, faHouseUser, faSchool, faCaravan, faGasPump, faCamera, faBed, faCampground, faFontAwesome, faS, faTruckMedical, faMapLocationDot, faLink } from '@fortawesome/free-solid-svg-icons';
 import { MarkerClusterer } from "@googlemaps/markerclusterer";
 import { ShowHomes } from "./showhomes";
 import { Places } from "./places";
@@ -26,6 +26,7 @@ export interface SidebarItemData {
     image: string;
     type: string;
     position: google.maps.LatLngLiteral;
+	link: string;
 }
 
 interface RunMasterSequenceParams {
@@ -43,6 +44,7 @@ interface TripDetails {
     description: string;
     image: string;
     type: string;
+	link: string;
     index: number;
 }
 
@@ -376,7 +378,7 @@ async function parseSidebarCSVAndBuildMarkers(
             if (!trimmedRow)
                 return;
 
-            // Columns matching Trips model: year, lat, lng, title, description, image, type
+            // Columns matching Trips model: year, lat, lng, title, description, image, type, link
             const cols = splitCsvLine(trimmedRow);
             const rowYear = cols[0];
             if (rowYear !== tripYear)
@@ -389,6 +391,7 @@ async function parseSidebarCSVAndBuildMarkers(
                 description: cols[4] || '',
                 image: cols[5] || '',
                 type: cols[6] || '',
+				link: cols[7] || '',
                 index: matchIndex,
             };
             const updatedTitle: string = details.title.replaceAll("<br />", ". ");
@@ -419,6 +422,7 @@ async function parseSidebarCSVAndBuildMarkers(
                     description: details.description,
                     image: details.image,
                     type: details.type,
+					link: details.link,
                     position
                 });
             }
@@ -464,7 +468,9 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
         faHouseUser,
         faFontAwesome,
         faS,
-        faTruckMedical
+        faTruckMedical,
+		faMapLocationDot,
+		faLink
     };
     
     if (iconMap[cleanVariable]) {
@@ -485,13 +491,21 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
         iconHtml = `<img src="${flagUrl}" alt="${regionCode} flag" width="24" height="16" style="border-radius: 2px; object-fit: cover; display: block;" onerror="this.onerror=null;this.src='https://jsdelivr.net';" />`;
     }
     const detailsClass = 'details';
-    if (details.image === 'blank') {
-        container.innerHTML = `<div class="icon">${iconHtml}</div><div class="${detailsClass}"><div class="description">${details.title}</div></div>`;
-    } else {
-        container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="/slideshow?showId=${details.image}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block"></a><div class="description">${details.title}</div></div>`;
-    }
-    return container;
-}
+	switch (details.image) {
+		case 'blank':
+			container.innerHTML = `<div class="icon">${iconHtml}</div><div class="${detailsClass}"><div class="description">${details.title}</div></div>`;
+		break;
+
+		case 'link':
+			container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="${details.link}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block"></a><div class="description">${details.title}</div></div>`;
+		break;
+
+		default:
+			container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="/slideshow?showId=${details.image}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block"></a><div class="description">${details.title}</div></div>`;
+	break;
+	}    
+	return container;
+	}
 
 export function toggleHighlight(clickedMarker: google.maps.marker.AdvancedMarkerElement) {
     const content = clickedMarker.content as HTMLElement;
@@ -540,6 +554,7 @@ async function fetchSidebarTripsAndBuildMarkers(
                 description: stop.description || '',
                 image: stop.image || '',
                 type: stop.type || '',
+				link: stop.link || '',
                 index: i + 1,
             };
             const updatedTitle: string = details.title.replaceAll("<br />", ". ");
@@ -570,6 +585,7 @@ async function fetchSidebarTripsAndBuildMarkers(
                     description: details.description,
                     image: details.image,
                     type: details.type,
+                    link: details.link,
                     position,
                 });
             }

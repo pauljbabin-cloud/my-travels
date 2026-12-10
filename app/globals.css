@@ -229,15 +229,15 @@ html, body {
   border-top: 9px solid var(--border-color);
 }
 
-.property.highlight:has(.fa-camera) .icon {
+.property.highlight:has(.fa-camera, .fa-map-location-dot, .fa-link) .icon {
   color: var(--camera-color);
 }
 
-.property:not(.highlight):has(.fa-camera) {
+.property:not(.highlight):has(.fa-camera, .fa-map-location-dot, .fa-link) {
   background-color: var(--camera-color);
 }
 
-.property:not(.highlight):has(.fa-camera)::after {
+.property:not(.highlight):has(.fa-camera, .fa-map-location-dot, .fa-link)::after {
   border-top: 9px solid var(--border-color);
 }
 
