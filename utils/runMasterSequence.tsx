@@ -491,18 +491,17 @@ function buildMarkerUI(details: TripDetails): HTMLDivElement {
         iconHtml = `<img src="${flagUrl}" alt="${regionCode} flag" width="24" height="16" style="border-radius: 2px; object-fit: cover; display: block;" onerror="this.onerror=null;this.src='https://jsdelivr.net';" />`;
     }
     const detailsClass = 'details';
-	const correctedImage = details.image?.trim().toLowerCase();
-	switch (correctedImage) {
+	switch (details.image) {
 		case 'blank':
 			container.innerHTML = `<div class="icon">${iconHtml}</div><div class="${detailsClass}"><div class="description">${details.title}</div></div>`;
 		break;
 
 		case 'link':
-			container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="${details.link}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${correctedImage}.jpg" width="60" height="60" data-image="${correctedImage}" class="center-block"></a><div class="description">${details.title}</div></div>`;
+			container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="${details.link}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block"></a><div class="description">${details.title}</div></div>`;
 		break;
 
 		default:
-			container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="/slideshow?showId=${correctedImage}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${correctedImage}.jpg" width="60" height="60" data-image="${correctedImage}" class="center-block"></a><div class="description">${details.title}</div></div>`;
+			container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="/slideshow?showId=${details.image}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block"></a><div class="description">${details.title}</div></div>`;
 	break;
 	}    
 	return container;
