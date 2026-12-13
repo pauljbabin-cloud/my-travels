@@ -38,13 +38,18 @@ year,lat,lng,title,description,image,type,link
 2001,46.6284243523563,-60.420231040521,The Cape Smokey ski lift,The Cape Smokey ski lift,The Cape Smokey ski lift,faLink,
 2001,45.8920751721319,-59.9862850155069,The Fortress of Louisbourg,The Fortress of Louisbourg,link,faLink,https://parks.canada.ca/lhn-nhs/ns/louisbourg
 2002,51.469399796804,-0.45161258664822,Heathrow airport - starting and ending point,Heathrow airport - starting and ending point,blank,faS,
-2002,51.6270441938028,-0.750915202140136,High Wycombe - Stayed with Uncle Peter for two nights,High Wycombe - Stayed with Uncle Peter for two nights,blank,faBed,
-2002,52.9563306800316,0.8461251823592,Wells-next-the-Sea - stayed at Ilex House B & B,Wells-next-the-Sea - stayed at Ilex House B & B,blank,faBed,
-2002,52.9340861660064,1.28906956933518,Cromer - showing Denise around the area,Cromer - showing Denise around the area,Cromer,faCamera,
-2002,52.9511051190827,0.801966756878872,Holkham Hall - showing Denise a beautiful place near Wells,Holkham Hall - showing Denise a beautiful place near Wells,Holkham Hall 2002,faCamera,
-2002,53.7597012524483,-0.368966232504272,Hull - stayed with Michael,Hull - stayed with Michael,Hull 2002,faBed,
-2002,53.9622535348947,-1.08050919857973,York - sightseeing,York - sightseeing,York,faCamera,
-2002,51.3812159696084,-2.35959754232874,Bath - sightseeing,Bath - sightseeing,link,faLink,https://www.romanbaths.co.uk/about
+2002,51.6270441938028,-0.750915202140136,High Wycombe - Stayed with Uncle Peter for two nights,High Wycombe,blank,faBed,
+2002,52.9563306800316,0.8461251823592,Wells-next-the-Sea - stayed at Ilex House B & B,Wells-next-the-Sea,blank,faBed,
+2002,52.9340861660064,1.28906956933518,Cromer - showing Denise around the area,Cromer,Cromer,faCamera,
+2002,52.9511051190827,0.801966756878872,Holkham Hall - showing Denise a beautiful place near Wells,Holkham Hall,Holkham Hall 2002,faCamera,
+2002,53.7597012524483,-0.368966232504272,Hull - stayed with Michael,Hull,Hull 2002,faBed,
+2002,53.9622535348947,-1.08050919857973,York - sightseeing,York,York,faCamera,
+2002,53.1861289799296,-2.89267787477376,Chester  - sightseeing,Chester,link,faLink,https://www.english-heritage.org.uk/visit/places/chester-castle-agricola-tower-and-castle-walls/?utm_source=Google%20Business&utm_campaign=Local%20Listings&utm_medium=Google%20Business%20Profiles&utm_content=chester%20castle%20agricola%20tower
+2002,51.4482313172403,-2.60723222748831,Bristol - sightseeing,Bristol,link,faLink,https://en.wikipedia.org/wiki/Bristol
+2002,51.3812159696084,-2.35959754232874,Bath - sightseeing,Bath,link,faLink,https://www.romanbaths.co.uk/about
+2002,51.1242211059692,0.252382465975226,Royal Tunbridge Wells - showed Denise around the town where I and my family first lived when we came from Canada in 1959,Royal Tunbridge Wells,link,faLink,https://en.wikipedia.org/wiki/Royal_Tunbridge_Wells
+2002,51.0434387681453,-0.35841884532025,Christ's Hospital School - showed Denise some of the school I went to when I was 10 to 12 years old,Christ's Hospital School,link,faLink,https://www.christs-hospital.org.uk/
+2002,51.482846377435,-0.606265379694492,Windsor Castle,Windsor Castle,windsor,faCamera,
 2008,46.2232297,-64.5321685,Shediac - starting and ending point,Shediac - starting and ending point,blank,faS,
 2008,46.2974190550116,-67.5274867562801,Hartland N.B. - June 9,Hartland N.B. - June 9,Hartland,faCamera,
 2008,47.0515227375445,-67.7380950702414,Grand Falls N.B. - June 9,Grand Falls N.B. - June 9,Grand Falls,faCamera,
@@ -54,7 +59,7 @@ year,lat,lng,title,description,image,type,link
 2008,46.8117479691721,-71.2071410721413,Old Quebec City QC - June 11,Old Quebec City QC - June 11,Old Quebec City,faCamera,
 2008,43.441524640368,-79.6763099332456,Lions Foundation of Canada Dog Guides HQ at Oakville,Lions Foundation of Canada Dog Guides HQ at Oakville,oakville,faCamera,
 2008,43.0895798153413,-79.0950451860598,Niagara Falls hotel - June 12/20,Niagara Falls hotel - June 12/20,blank,faBed,
-2008,43.4980053511675,-80.3438858125646,Lions Foundation of Canada Dog Guides Breslau is a specialized breeding and training facility for future service and guide dogs,Lions Foundation of Canada Dog Guides Breslau is a specialized breeding and training facility for future service and guide dogs,Breslau,faCamera,
+2008,43.4980053511675,-80.3438858125646,Lions Foundation of Canada Dog Guides Breslau is a specialized breeding and training facility for future service and guide dogs,Lions Foundation of Canada Dog Guides Breslau,Breslau,faCamera,
 2008,43.0790131100412,-79.078635636834,Niagara Falls vacation - June 12/20,Niagara Falls vacation - June 12/20,Niagara Falls,faCamera,
 2008,45.4539539371953,-75.5161629883607,Ottawa staying with Denise's brother Bob - June 20/22,Ottawa staying with Denise's brother Bob - June 20/22,blank,faBed,
 2008,45.4236738571366,-75.6979091391596,Ottawa sightseeing - June 20/22,Ottawa sightseeing - June 20/22,Ottawa,faCamera,
