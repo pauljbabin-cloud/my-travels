@@ -10,7 +10,31 @@ import { TripParams } from "./types";
 import { attachResetViewControl, removeResetViewControl } from "./tripState";
 
 export async function handleMenuAction(action: string, setTargetTrip: (params: TripParams | null) => void, sidebar: HTMLElement | null) {
-    if (typeof window === "undefined" || !gMap)
+    if (typeof window === "undefined")
+        return;
+
+    const slideshowActions = [
+        "denisebefore",
+        "deniseafter",
+        "2001wedding",
+        "2002wedding",
+        "margaret",
+        "edmondpre",
+        "service",
+        "edmondpost"
+    ];
+
+    if (slideshowActions.includes(action)) {
+        window.open(`/slideshow?showId=${action}`, "_blank", "noopener,noreferrer");
+        return;
+    }
+
+    if (action === "unit") {
+        window.open("/viewpdf", "_blank", "noopener,noreferrer");
+        return;
+    }
+
+    if (!gMap)
         return;
 
     await ClearEverything(gMap);
@@ -241,23 +265,6 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
             initialCenter: center,
             initialZoom: zoom
         });
-        break;
-    }
-
-    case "unit": {
-        window.open("/viewpdf", "_blank", "noopener,noreferrer");
-        break;
-    }
-
-	case "denisebefore":
-    case "deniseafter":
-    case "2001wedding":
-    case "2002wedding":
-    case "margaret":
-	case "edmondpre":
-    case "service":
-    case "edmondpost": {
-        window.open(`/slideshow?showId=${action}`, "_blank", "noopener,noreferrer");
         break;
     }
 	
