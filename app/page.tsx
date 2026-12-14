@@ -33,11 +33,15 @@ export default function MapPage() {
 		}
 	}, []);
 
-	const onMenuClick = async (action: string) => {
-		setCurrentAction(action);
+	const closeMenus = () => {
 		setIsMobileMenuOpen(false);
 		setOpenDropdown(null);
 		setOpenSubDropdown(null);
+	};
+
+	const onMenuClick = async (action: string) => {
+		setCurrentAction(action);
+		closeMenus();
 		setIsSidebarOpen(true); // Automatically expand aside when a new menu item is chosen
 		await handleMenuAction(action, setTargetTrip, sidebarRef.current); 
 	};
@@ -120,24 +124,44 @@ export default function MapPage() {
 										<FontAwesomeIcon icon={openSubDropdown === "denise" ? faChevronDown : faChevronLeft} />
 									</button>
 									<div className="sub-dropdown-content">
-										<button onClick={() => onMenuClick("denisebefore")} className="dropdown-item">Photos with Denise before I met her in 2001</button>
-										<button onClick={() => onMenuClick("deniseafter")} className="dropdown-item">Photos with Denise After I met her in 2001</button>
-										<button onClick={() => onMenuClick("2001wedding")} className="dropdown-item">2001 civil wedding photos in Saint John</button>
-										<button onClick={() => onMenuClick("2002wedding")} className="dropdown-item">2002 church wedding photos in Moncton</button>
+										<a href="/slideshow?showId=denisebefore" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Photos with Denise before I met her in 2001
+										</a>
+										<a href="/slideshow?showId=deniseafter" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Photos with Denise After I met her in 2001
+										</a>
+										<a href="/slideshow?showId=2001wedding" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											2001 civil wedding photos in Saint John
+										</a>
+										<a href="/slideshow?showId=2002wedding" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											2002 church wedding photos in Moncton
+										</a>
 									</div>
 								</div>
-								<button onClick={() => onMenuClick("margaret")} className="dropdown-item">Margaret</button>
+								<a href="/slideshow?showId=margaret" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+									Margaret
+								</a>
 								<div className={`sub-dropdown ${openSubDropdown === "edmond" ? "active" : ""}`}>
 									<button type="button" className="dropdown-item sub-dropdown-btn" onClick={() => toggleSubDropdown("edmond")}>
 										<span>Edmond</span>
 										<FontAwesomeIcon icon={openSubDropdown === "edmond" ? faChevronDown : faChevronLeft} />
 									</button>
 									<div className="sub-dropdown-content">
-										<button onClick={() => onMenuClick("edmondpre")} className="dropdown-item">Photos with Edmond pre 1942</button>
-										<button onClick={() => onMenuClick("service")} className="dropdown-item">Edmond's army service records 1942 to 1945</button>
-										<button onClick={() => onMenuClick("unit")} className="dropdown-item">Edmond's army unit War Diary 1944 to 1945</button>
-										<button onClick={() => onMenuClick("unitmap")} className="dropdown-item">Edmond's army unit map of movements 1944 to 1945</button>
-										<button onClick={() => onMenuClick("edmondpost")} className="dropdown-item">Photos with Edmond post 1945</button>
+										<a href="/slideshow?showId=edmondpre" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Photos with Edmond pre 1942
+										</a>
+										<a href="/slideshow?showId=service" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Edmond's army service records 1942 to 1945
+										</a>
+										<a href="/viewpdf" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Edmond's army unit War Diary 1944 to 1945
+										</a>
+										<button onClick={() => onMenuClick("unitmap")} className="dropdown-item">
+											Edmond's army unit map of movements 1944 to 1945
+										</button>
+										<a href="/slideshow?showId=edmondpost" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Photos with Edmond post 1945
+										</a>
 									</div>
 								</div>
 							</div>

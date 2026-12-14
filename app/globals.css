@@ -429,7 +429,9 @@ h4 {
   border: none;
   color: white;
   padding: 14px 20px;
+  font-family: inherit;
   font-size: 16px;
+  font-weight: normal;
   cursor: pointer;
   text-align: left;
   display: inline-flex;
@@ -475,10 +477,13 @@ h4 {
   padding: 12px 16px;
   display: block;
   width: 100%;
+  text-decoration: none;
+  box-sizing: border-box;
 }
 
 .dropdown-content .dropdown-item:hover {
   background-color: #C8D9E3;
+  color: #333;
 }
 
 /* Nested Sub-Dropdowns (e.g., Family -> Denise / Edmond) */
