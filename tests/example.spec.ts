@@ -1,46 +1,64 @@
 import { test, expect } from '@playwright/test';
+import { db } from '@/src/prisma/db'; // Adjust to relative path (e.g., '../src/prisma/db') if needed
 
 test('test', async ({ page }) => {
-  await page.goto('https://my-travels-mauve.vercel.app/');
+  // Track all 404 responses across the main page and slideshow popups
+  const notFoundUrls: string[] = [];
+
+  const track404s = (targetPage: typeof page) => {
+    targetPage.on('response', (response) => {
+      if (response.status() === 404) {
+        notFoundUrls.push(`[${targetPage.url()}] -> ${response.url()}`);
+      }
+    });
+  };
+
+  track404s(page);
+
+  // 1. Fetch homes and sort by id to match ShowHomes rendering order
+  const homes = await db.orm.public.Home.all();
+  homes.sort((a, b) => Number(a.id ?? 0) - Number(b.id ?? 0));
+
+  // 2. Navigate to your exact Vercel deployment URL
+  await page.goto('https://my-travels-mauve.vercel.app');
   await page.getByRole('button', { name: 'Pascal Poirier Manor' }).click();
   await page.getByRole('button', { name: 'Pascal Poirier Manor' }).click();
   await page.getByRole('button', { name: 'Places I have lived' }).click();
-  await page.locator('#IDShowHomes').getByText('Toronto - 555 University Ave').click();
-  const page1Promise = page.waitForEvent('popup');
-  await page.getByRole('region', { name: 'Map' }).click();
-  const page1 = await page1Promise;
-  await page1.getByRole('button', { name: 'Close slideshow' }).click();
-  await page.locator('#IDShowHomes').getByText('Toronto - 69 Huntley St').click();
-  const page2Promise = page.waitForEvent('popup');
-  await page.getByRole('region', { name: 'Map' }).click();
-  const page2 = await page2Promise;
-  await page2.getByRole('button', { name: 'Close slideshow' }).click();
-  await page.locator('#IDShowHomes').getByText('Shediac - 58 la Batture St').click();
-  const page3Promise = page.waitForEvent('popup');
-  await page.getByRole('region', { name: 'Map' }).click();
-  const page3 = await page3Promise;
-  await page3.getByRole('button', { name: 'Close slideshow' }).click();
-  await page.getByRole('region', { name: 'Map' }).click();
-  await page.getByRole('button', { name: 'Trips' }).click();
-  await page.getByRole('button', { name: 'Voyage to UK and back' }).click();
-  await page.getByRole('img', { name: 'Voyage from Quebec City to' }).click();
-  const page4Promise = page.waitForEvent('popup');
-  await page.locator('#sidebar').getByRole('link').click();
-  const page4 = await page4Promise;
-  await page4.getByRole('button', { name: 'Close slideshow' }).click();
-  await page.getByRole('heading', { name: 'Red line indcates the' }).click();
-  await page.getByRole('img', { name: 'Flight from Heathrow to' }).click();
-  await page.getByRole('heading', { name: 'On April 4th 1978 I returned' }).click();
-  await page.getByRole('button', { name: '1987 Trip around Newfoundland' }).click();
-  await page.getByRole('region', { name: 'Map' }).click();
-  const page5Promise = page.waitForEvent('popup');
-  await page.getByRole('region', { name: 'Map' }).click();
-  const page5 = await page5Promise;
-  await page5.getByRole('button', { name: 'Close slideshow' }).click();
-  await page.getByText('Saint-Louis-de-Kent NB').click();
-  const page6Promise = page.waitForEvent('popup');
-  await page.getByRole('region', { name: 'Map' }).click();
-  const page6 = await page6Promise;
-  await page6.getByRole('button', { name: 'Close slideshow' }).click();
-  await page.getByRole('region', { name: 'Map' }).click();
+
+  // Wait for the list to finish loading from /api/homes
+  await page.locator('#IDShowHomes li').first().waitFor();
+
+  // 3. Loop through every home record from the database
+  for (const home of homes) {
+    const homeItem = page.locator('#IDShowHomes').getByText(home.address, { exact: true });
+
+    // Explicitly scroll the .aside-content container to bring the <li> into view
+    await homeItem.evaluate((el) => {
+      el.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+
+    await homeItem.click();
+
+    // Only run the popup steps if home.image is not 'blank'
+    if (home.image && home.image.trim() !== 'blank') {
+      const homeButton = page.getByRole('button', { name: home.address, exact: true });
+      const popupPromise = page.waitForEvent('popup');
+      await homeButton.getByRole('link').click();
+      const popup = await popupPromise;
+
+      // Attach the 404 listener to the newly opened slideshow popup as well
+      track404s(popup);
+      await popup.waitForLoadState('networkidle');
+
+      // Close the slideshow popup and toggle the home button closed
+      await popup.getByRole('button', { name: 'Close slideshow' }).click();
+      await homeButton.click();
+    }
+  }
+await page.getByRole('button', { name: 'Trips' }).click();
+await page.getByRole('button', { name: 'Voyage to UK and back' }).click();
+await page.getByRole('button', { name: 'Trips' }).click();
+await page.getByRole('button', { name: '1987 Trip around Newfoundland' }).click();
+  // 4. Assert that zero 404 errors occurred for thumbnails or slideshow images
+  expect(notFoundUrls, `Found 404 responses:\n${notFoundUrls.join('\n')}`).toEqual([]);
 });
