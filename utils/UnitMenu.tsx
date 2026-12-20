@@ -53,9 +53,9 @@ export function UnitMenu({ map } : UnitMenuProps) {
             break;
 
         case "Holland":
-            panToPlace(map, "Oosterhout");
+            panToPlace(map, "Breda");
             map.setOptions({
-                zoom: 8
+                zoom: 9
             });
             break;
 
@@ -91,8 +91,8 @@ export function UnitMenu({ map } : UnitMenuProps) {
 						<button onClick={() => onMenuClick("Calais")} className="side-dropdown-item">Calais area</button>
 					</div>
 				</li>
-				<li><button onClick={() => onMenuClick("Holland")} className="side-nav-btn">Belgium and Holland</button></li>
-				<li><button onClick={() => onMenuClick("Germany")} className="side-nav-btn">Germany</button></li>
+				<li><button onClick={() => onMenuClick("Holland")} className="side-nav-btn">Belgium and Netherlands</button></li>
+				<li><button onClick={() => onMenuClick("Germany")} className="side-nav-btn">Netherlands and Germany</button></li>
 			</ul>
 		</nav>
 );

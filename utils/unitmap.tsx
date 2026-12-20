@@ -30,6 +30,8 @@ const STAGE_COLORS: string[] = [
   "#E7EA33", // Yellow
   "#0891B2", // Cyan
   "#000000", // Black
+  "#0891B2", // Cyan
+  "#000000", // Black  
 ];
 
 export async function UnitMap(
