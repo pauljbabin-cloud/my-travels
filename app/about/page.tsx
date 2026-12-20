@@ -55,14 +55,11 @@ export default function AboutPage() {
             margin: 0,
           }}
         >
-          About Paul Babin&apos;s Travels &amp; Family Archive
+          About Paul Babin and Family — Travels and Photos
         </h1>
 
         <p style={{ padding: "10px", margin: 0 }}>
-          Welcome to <strong>Paul Babin&apos;s and family - Travels and photos</strong>. 
-          This personal project combines interactive Google Maps with family photography 
-          and historical documents to preserve where we have lived, traveled, and 
-          connected over the decades.
+          Welcome to <strong>Paul Babin and Family — Travels and Photos</strong>. This personal project combines interactive Google Maps with family photography and historical documents to preserve where we have lived, traveled, and connected over the decades.
         </p>
 
         <section>
@@ -90,8 +87,7 @@ export default function AboutPage() {
             </li>
             <li style={{ padding: "10px" }}>
               <strong>Family Photo Collections:</strong> Visual timelines and slideshows 
-              featuring family memories with Denise (including our 2001 civil wedding in 
-              Saint John and 2002 church wedding in Moncton), Margaret, and Edmond.
+              featuring family memories with Denise - my wife, Margaret - my mother, and Edmond - my father.
             </li>
             <li style={{ padding: "10px" }}>
               <strong>Historical Military Records (1942–1945):</strong> Digitized archives 
