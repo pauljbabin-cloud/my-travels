@@ -52,11 +52,18 @@ export async function handleMenuAction(action: string, setTargetTrip: (params: T
         setTargetTrip({
             TripMap: gMap,
             tripId: "home",
-            TripHTML: "<h4 class='first-element'>Select from the menu to see my homes and travels mapped using Google Maps</h4>",
+            TripHTML: `<h5 class='first-element'>
+			This website is dedicated to the memory of my wife, Denise, who was born on March 27, 1961. <br><br>
+			We were married on October 20, 2001, in a civil ceremony at Irving Nature Park in Saint John, and we later renewed our vows in a church ceremony at Église Notre-Dame-de-la-Paix in Moncton on May 17, 2002.<br><br>
+			In the all too short 24 years of our marriage we had a lot of adventures, some of which are shown on this website. <br><br>
+			We also had sadness and poor health, but with our love of each other we managed to keep going until Denise passed away on December 24th 2025.<br>
+			<br><br>
+			Also included in the website are photos and memories of my mother, Margaret and my father Edmond along with album collection sorted by location.<br>
+			<br>
+			There are maps of where 'Places I have lived', 'Trips' and 'Places I or family have been' before and after meeting Denise, with clickable markers that sometimes include a direct way to view an album of photos.
+			</h5>`,
             TripRoute: "",
             TripDetails: "none",
-            initialCenter: center,
-            initialZoom: zoom
         });
         break;
     }

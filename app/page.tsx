@@ -42,7 +42,7 @@ export default function MapPage() {
 	const onMenuClick = async (action: string) => {
 		setCurrentAction(action);
 		closeMenus();
-		setIsSidebarOpen(true); // Automatically expand aside when a new menu item is chosen
+		setIsSidebarOpen(true);
 		await handleMenuAction(action, setTargetTrip, sidebarRef.current); 
 	};
 
@@ -81,7 +81,7 @@ export default function MapPage() {
 				<nav className="navbar">
 					<div className="navbar-header">
 						<button onClick={() => onMenuClick("goHome")} className="nav-btn brand-btn">
-							Paul Babin and family - Travels, photos and memories
+							Paul and Denise Babin & Family — Memories
 						</button>
 						<button
 							className="hamburger-btn"
@@ -93,6 +93,57 @@ export default function MapPage() {
 					</div>
 
 					<ul className={`nav-links ${isMobileMenuOpen ? "mobile-open" : ""}`}>
+						<li className={`dropdown ${openDropdown === "denise" ? "active" : ""}`}>
+							<button type="button" className="dropdown-btn" onClick={() => toggleDropdown("denise")}>
+								Denise
+							</button>
+							<div className="dropdown-content">
+								<a href="/slideshow?showId=denisebefore" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+									Photos with Denise before I met her in 2001
+								</a>
+								<a href="/slideshow?showId=deniseafter" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+									Photos with Denise After I met her in 2001
+								</a>
+								<a href="/slideshow?showId=2001wedding" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+									2001 civil wedding photos in Saint John
+								</a>
+								<a href="/slideshow?showId=2002wedding" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+									2002 church wedding photos in Moncton
+								</a>
+							</div>
+						</li>
+						<li className={`dropdown family-dropdown ${openDropdown === "family" ? "active" : ""}`}>
+							<button className="dropdown-btn" onClick={() => toggleDropdown("family")}>Family memories</button>
+							<div className="dropdown-content">
+								<button onClick={() => onMenuClick("albums")} className="dropdown-item">Albums</button>
+								<a href="/slideshow?showId=margaret" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+									Margaret
+								</a>
+								<div className={`sub-dropdown ${openSubDropdown === "edmond" ? "active" : ""}`}>
+									<button type="button" className="dropdown-item sub-dropdown-btn" onClick={() => toggleSubDropdown("edmond")}>
+										<span>Edmond</span>
+										<FontAwesomeIcon icon={openSubDropdown === "edmond" ? faChevronDown : faChevronLeft} />
+									</button>
+									<div className="sub-dropdown-content">
+										<a href="/slideshow?showId=edmondpre" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Photos with Edmond pre 1942
+										</a>
+										<a href="/slideshow?showId=service" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Edmond&apos;s army service records 1942 to 1945
+										</a>
+										<a href="/viewpdf" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Edmond&apos;s army unit War Diary 1944 to 1945
+										</a>
+										<button onClick={() => onMenuClick("unitmap")} className="dropdown-item">
+											Edmond&apos;s army unit map of movements 1944 to 1945
+										</button>
+										<a href="/slideshow?showId=edmondpost" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
+											Photos with Edmond post 1945
+										</a>
+									</div>
+								</div>
+							</div>
+						</li>
 						<li>
 							<button onClick={() => onMenuClick("ShowHomes")} className="nav-btn">
 								Places I have lived
@@ -113,58 +164,6 @@ export default function MapPage() {
 						</li>
 						<li>
 							<button onClick={() => onMenuClick("Places")} className="nav-btn">Places I or family have been</button>
-						</li>
-						<li className={`dropdown family-dropdown ${openDropdown === "family" ? "active" : ""}`}>
-							<button className="dropdown-btn" onClick={() => toggleDropdown("family")}>Family memories</button>
-							<div className="dropdown-content">
-								<button onClick={() => onMenuClick("albums")} className="dropdown-item">Albums</button>
-								<div className={`sub-dropdown ${openSubDropdown === "denise" ? "active" : ""}`}>
-									<button type="button" className="dropdown-item sub-dropdown-btn" onClick={() => toggleSubDropdown("denise")}>
-										<span>Denise</span>
-										<FontAwesomeIcon icon={openSubDropdown === "denise" ? faChevronDown : faChevronLeft} />
-									</button>
-									<div className="sub-dropdown-content">
-										<a href="/slideshow?showId=denisebefore" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-											Photos with Denise before I met her in 2001
-										</a>
-										<a href="/slideshow?showId=deniseafter" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-											Photos with Denise After I met her in 2001
-										</a>
-										<a href="/slideshow?showId=2001wedding" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-											2001 civil wedding photos in Saint John
-										</a>
-										<a href="/slideshow?showId=2002wedding" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-											2002 church wedding photos in Moncton
-										</a>
-									</div>
-								</div>
-								<a href="/slideshow?showId=margaret" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-									Margaret
-								</a>
-								<div className={`sub-dropdown ${openSubDropdown === "edmond" ? "active" : ""}`}>
-									<button type="button" className="dropdown-item sub-dropdown-btn" onClick={() => toggleSubDropdown("edmond")}>
-										<span>Edmond</span>
-										<FontAwesomeIcon icon={openSubDropdown === "edmond" ? faChevronDown : faChevronLeft} />
-									</button>
-									<div className="sub-dropdown-content">
-										<a href="/slideshow?showId=edmondpre" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-											Photos with Edmond pre 1942
-										</a>
-										<a href="/slideshow?showId=service" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-											Edmond's army service records 1942 to 1945
-										</a>
-										<a href="/viewpdf" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-											Edmond's army unit War Diary 1944 to 1945
-										</a>
-										<button onClick={() => onMenuClick("unitmap")} className="dropdown-item">
-											Edmond's army unit map of movements 1944 to 1945
-										</button>
-										<a href="/slideshow?showId=edmondpost" target="_blank" rel="noopener noreferrer" className="dropdown-item" onClick={closeMenus}>
-											Photos with Edmond post 1945
-										</a>
-									</div>
-								</div>
-							</div>
 						</li>
 						<li>
 							<Link href="/about" className="nav-btn" onClick={() => setIsMobileMenuOpen(false)}>About
@@ -214,7 +213,16 @@ export default function MapPage() {
 							targetTrip ? (
 								<Trip params={targetTrip} />
 							) : (
-								<h4 className='first-element'>Select from the menu to see my homes and travels mapped using Google Maps</h4>
+								<h5 className="first-element">
+									This website is dedicated to the memory of my wife, Denise, who was born on March 27, 1961. <br /><br />
+									We were married on October 20, 2001, in a civil ceremony at Irving Nature Park in Saint John, and we later renewed our vows in a church ceremony at Église Notre-Dame-de-la-Paix in Moncton on May 17, 2002.<br /><br />
+									In the all too short 24 years of our marriage we had a lot of adventures, some of which are shown on this website. <br /><br />
+									We also had sadness and poor health, but with our love of each other we managed to keep going until Denise passed away on December 24th 2025.<br />
+									<br /><br />
+									Also included in the website are photos and memories of my mother, Margaret and my father Edmond along with album collection sorted by location.<br />
+									<br />
+									There are maps of where &apos;Places I have lived&apos;, &apos;Trips&apos; and &apos;Places I or family have been&apos; before and after meeting Denise, with clickable markers that sometimes include a direct way to view an album of photos.
+								</h5>
 							)
 						)}
 					</div>
@@ -223,7 +231,7 @@ export default function MapPage() {
 					ref={mapRef} 
 					id="map" 
 					className="map-container" 
-					style={{ display: currentAction === "albums" ? "none" : "block" }}
+					style={{ display: currentAction === "albums" || currentAction === "goHome" ? "none" : "block" }}
 				/>
 				<div
 					id="albums-container"
@@ -237,6 +245,29 @@ export default function MapPage() {
 						backgroundColor: "#f9fafb",
 					}}
 				/>
+				<div
+					id="home-image-container"
+					className="map-container"
+					style={{
+						display: currentAction === "goHome" ? "flex" : "none",
+						flex: 1,
+						height: "100%",
+						alignItems: "center",
+						justifyContent: "center",
+						overflow: "hidden",
+						backgroundColor: "#A7F2B5",
+					}}
+				>
+					<img
+						src="/images/coll.jpg"
+						alt="Family memories collage"
+						style={{
+							maxWidth: "100%",
+							maxHeight: "100%",
+							objectFit: "contain",
+						}}
+					/>
+				</div>
 			</div>
 		</div>
 	);

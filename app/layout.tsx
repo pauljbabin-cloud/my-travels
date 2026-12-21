@@ -11,11 +11,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
 	metadataBase: new URL("https://vercel.app"),
 	title: {
-		default: "Paul Babin and Family — Travels and Photos",
-		template: "%s | Paul Babin and Family — Travels and Photos",
+		default: "Paul and Denise Babin & Family — Memories",
+		template: "%s | Paul and Denise Babin & Family — Memories",
 	},
 	description:
-		"Interactive travel maps, family photo collections, and historical WWII military records from Paul Babin and family.",
+		"Interactive travel maps, family photo collections, and historical WWII military records from Paul and Denise Babin & family.",
 	verification: {
 		google: "Zdv5rwKoHljYDSGwYWczPHGB6WAVnWdILIKivKu1nAw",
 	},

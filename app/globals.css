@@ -19,7 +19,6 @@ html, body {
   height: 100%;
   margin: 0;
   padding: 0;
-  font-family: Arial, sans-serif;
   overflow: hidden;
 }
 
@@ -309,9 +308,12 @@ gmp-advanced-marker:hover .property {
   background: #C8D9E3;
 }
 
-h4 {
-  margin: 0 0 5px 0;
-  font-size: 14px;
+h5 {
+  margin: 0 0 8px 0;
+  font-size: 11px;
+  line-height: 1.4;
+  max-width: 65ch;
+  color: #1a1a1a;
 }
 
 .sidebar-item p {
@@ -402,7 +404,6 @@ h4 {
   align-items: center;
   background-color: #333;
   padding: 10px;
-  font-family: Arial, sans-serif;
   justify-content: space-between;
   position: relative;
   z-index: 1000;
@@ -429,7 +430,6 @@ h4 {
   border: none;
   color: white;
   padding: 14px 20px;
-  font-family: inherit;
   font-size: 16px;
   font-weight: normal;
   cursor: pointer;
