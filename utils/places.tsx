@@ -78,9 +78,7 @@ export async function Places(
                         title: cols[1],
                         image: cols[2],
                         type: cols[3],
-                        // Optional: supports lat/lng if added as columns 5 & 6 later
-                        lat: cols[4] ? parseFloat(cols[4]) : undefined,
-                        lng: cols[5] ? parseFloat(cols[5]) : undefined,
+						link: cols[4],
                         index: i + 1,
                     };
                 }).filter(Boolean);
@@ -252,12 +250,19 @@ function buildContent(details: any, fallbackIndex: number): HTMLDivElement {
     }
 
     const detailsClass = 'details';
+	switch (details.image) {
+		case 'blank':
+			container.innerHTML = `<div class="icon">${iconHtml}</div><div class="${detailsClass}"><div class="description">${details.title}</div></div>`;
+		break;
 
-    if (details.image === 'blank') {
-        container.innerHTML = `<div class="icon">${iconHtml}</div> <div class="${detailsClass}"> <div class="description">${details.title}</div> </div>`;
-    } else {
-        container.innerHTML = `<div class="icon">${iconHtml}</div> <div class="${detailsClass}"> <a href="/slideshow?showId=${details.image}" target="_blank"> <img id="myImage-${details.index || fallbackIndex}" src="thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block"> </a> <div class="description">${details.title}</div> </div>`;
-    }
+		case 'link':
+			container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="${details.link}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block"></a><div class="description">${details.title}</div></div>`;
+		break;
+
+		default:
+			container.innerHTML = `<div class="icon" style="color: black;">${iconHtml}</div><div class="${detailsClass}"><a href="/slideshow?showId=${details.image}" target="_blank"><img id="myImage-${details.index}" src="/thumbnails/s-${details.image}.jpg" width="60" height="60" data-image="${details.image}" class="center-block"></a><div class="description">${details.title}</div></div>`;
+	break;
+	}    
 
     return container;
 }
