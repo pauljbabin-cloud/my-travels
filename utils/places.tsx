@@ -4,7 +4,7 @@ import { toggleHighlight } from "./runMasterSequence";
 import { importLibrary } from "@googlemaps/js-api-loader";
 import { MarkerClusterer } from "@googlemaps/markerclusterer";
 import { icon as faIcon } from '@fortawesome/fontawesome-svg-core';
-import { faHouseUser, faCamera } from '@fortawesome/free-solid-svg-icons';
+import { faHouseUser, faCamera, faLink } from '@fortawesome/free-solid-svg-icons';
 
 
 export async function Places(
@@ -226,6 +226,7 @@ function buildContent(details: any, fallbackIndex: number): HTMLDivElement {
     const faIconsMap: Record<string, any> = {
         faHouseUser,
         faCamera,
+		faLink,
     };
 
     if (faIconsMap[cleanType]) {
