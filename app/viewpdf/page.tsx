@@ -9,10 +9,11 @@ interface DiaryEntry {
 }
 
 // Replace YOUR_STORE_ID with the subdomain ID of your 'myblob' store
-// Example: "https://vercel-storage.com"
-const BLOB_BASE_URL =
+// Example: "https://YOUR_STORE_ID.public.blob.vercel-storage.com"
+const BLOB_BASE_URL = (
   process.env.NEXT_PUBLIC_BLOB_BASE_URL ||
-  "https://hkswalswyfqtjjmg.public.blob.vercel-storage.com";
+  "https://hkswalswyfqtjjmg.public.blob.vercel-storage.com"
+).replace(/\/$/, "");
 
 const DIARY_ENTRIES: DiaryEntry[] = [
   { label: "July 1944", file: "Jul44.pdf" },
@@ -32,10 +33,6 @@ const DIARY_ENTRIES: DiaryEntry[] = [
 export default function WarDiaryPage() {
   const router = useRouter();
 
-  const openPdf = (file: string) => {
-    window.open(`${BLOB_BASE_URL}/${file}`, "_blank", "noopener,noreferrer");
-  };
-
   const handleClose = () => {
     if (window.opener) {
       window.close();
@@ -48,7 +45,7 @@ export default function WarDiaryPage() {
 
   return (
     <div style={{ position: "relative", padding: "24px 0" }}>
-       <style>{`
+      <style>{`
         .close-btn {
           position: fixed;
           top: 16px;
@@ -83,11 +80,13 @@ export default function WarDiaryPage() {
           padding: 0 16px;
         }
 
-        .pdf-grid button {
+        .pdf-link {
           width: 100%;
           min-height: 48px;
           padding: 10px 12px;
           font-size: 14px;
+          color: #000;
+          text-decoration: none;
           cursor: pointer;
           background-color: #f4f4f4;
           border: 1px solid #ccc;
@@ -97,9 +96,10 @@ export default function WarDiaryPage() {
           align-items: center;
           justify-content: center;
           text-align: center;
+          box-sizing: border-box;
         }
 
-        .pdf-grid button:hover {
+        .pdf-link:hover {
           background-color: #e2e2e2;
         }
 
@@ -138,22 +138,27 @@ export default function WarDiaryPage() {
           Edmond served with the 18th Canadian Field Ambulance from 3rd December 1943 to June 1st 1945
         </h3>
         <p>
-          War Diary entries are only shown for the time the unit was deployed to France, Belguim, Holland and Germany</p>
-		  <p>Edmond is not mentioned anywhere but he would have been involved in all activities
+          War Diary entries are only shown for the time the unit was deployed to France, Belguim, Holland and Germany
+        </p>
+        <p>
+          Edmond is not mentioned anywhere but he would have been involved in all activities
         </p>
       </div>
 
       <div className="pdf-grid">
         {DIARY_ENTRIES.map((entry) => (
-          <button
+          <a
             key={entry.file}
-            type="button"
-            onClick={() => openPdf(entry.file)}
+            href={`${BLOB_BASE_URL}/${entry.file}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
           >
             {entry.label}
-          </button>
+          </a>
         ))}
       </div>
+
       <div className="source">
         <p>Source of all documents is Library and Archives Canada</p>
         <p>TITLE : 18th Field Ambulance, Royal Canadian Army Medical Corps</p>
